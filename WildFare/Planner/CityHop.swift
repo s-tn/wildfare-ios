@@ -223,7 +223,7 @@ final class CityHopStore {
             stopped = line.stopped
             checkedAt = .now
             phase = .finished
-        case "error": throw APIError.server(line.error?.message ?? "The search could not be completed.")
+        case "error": throw APIError.server(line.error?.message ?? "The search couldn't be completed.")
         default: break
         }
     }
@@ -353,7 +353,7 @@ struct CityHopView: View {
                     .multilineTextAlignment(.leading)
                 Text(days(loop)).aside(.subheadline)
                 Text(loop.sureness).aside(.footnote, color: loop.certainty == .seats ? Theme.ember : Theme.muted)
-                if loop.legs.contains(where: { !$0.checked }) { Text("Flights home couldn't be checked").aside(.footnote, color: Theme.warning) }
+                if loop.legs.contains(where: { !$0.checked }) { Text("Flights home couldn't be checked.").aside(.footnote, color: Theme.warning) }
             }
             Spacer(minLength: 8)
             if let total = loop.total { Text(total).font(.figure(.title2)).foregroundStyle(Theme.ember) }

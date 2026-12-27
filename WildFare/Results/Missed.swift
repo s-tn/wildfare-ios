@@ -104,7 +104,7 @@ enum MissedWords {
     }
 
     static func headline(_ story: MissedStory) -> String {
-        if story.flights.isEmpty { return "Nobody was looking" }
+        if story.flights.isEmpty { return "Not checked that day" }
         if story.opened.isEmpty { return "No seats were seen that day" }
         let open = story.opened.filter { $0.open && !$0.left }
         if !open.isEmpty { return open.count == 1 ? "One flight still had seats" : "\(open.count) flights still had seats" }

@@ -484,7 +484,7 @@ struct SearchView: View {
             Text("Plan").capsLabel()
                 .padding(.top, 24)
                 .padding(.bottom, 10)
-            planStamps
+            planTiles
                 .buttonStyle(.press)
                 .riseIn(4)
 
@@ -529,7 +529,7 @@ struct SearchView: View {
             } label: {
                 tokenLabel(query.adults == 1 ? "1 traveler" : "\(query.adults) travelers", then: ".")
             }
-            .accessibilityHint("Change how many are travelling")
+            .accessibilityHint("Change how many are traveling")
         }
     }
 
@@ -619,16 +619,16 @@ struct SearchView: View {
     // MARK: Plan
 
     /// The tools used most, and the rest a tap away.
-    private var planStamps: some View {
+    private var planTiles: some View {
         VStack(alignment: .leading, spacing: 10) {
             LazyVGrid(columns: Self.planColumns, spacing: 10) {
-                NavigationLink { planner() } label: { StampLabel(caps: "Where to", title: "Plan a trip") }
-                NavigationLink { planner(.getHome) } label: { StampLabel(caps: "Stuck?", title: "Get me home") }
-                NavigationLink(value: Route.freeDays(nil)) { StampLabel(caps: "When you can", title: "Free days") }
-                NavigationLink(value: Route.wishes(nil)) { StampLabel(caps: "Someday", title: "Wish list") }
+                NavigationLink { planner() } label: { TileLabel(title: "Plan a trip") }
+                NavigationLink { planner(.getHome) } label: { TileLabel(title: "Get me home") }
+                NavigationLink(value: Route.freeDays(nil)) { TileLabel(title: "Free days") }
+                NavigationLink(value: Route.wishes(nil)) { TileLabel(title: "Wish list") }
             }
             if showsMoreTools {
-                LazyVGrid(columns: Self.planColumns, spacing: 10) { moreStamps }
+                LazyVGrid(columns: Self.planColumns, spacing: 10) { moreTiles }
                     .transition(.opacity)
             }
             Button {
@@ -658,7 +658,7 @@ struct SearchView: View {
     private static let planColumns = Array(repeating: GridItem(.flexible(), spacing: 10), count: 2)
 
     @ViewBuilder
-    private var moreStamps: some View {
+    private var moreTiles: some View {
         if DateGridView.canShow(query) {
             NavigationLink {
                 DateGridView(query: query) { day in
@@ -671,11 +671,11 @@ struct SearchView: View {
                     path = [.results(SearchRun(query: picked))]
                 }
             } label: {
-                StampLabel(caps: "14 days", title: "Date grid")
+                TileLabel(title: "Date grid")
             }
         }
-        NavigationLink { EarlyReleaseView() } label: { StampLabel(caps: "Early", title: "Release finder") }
-        DestinationIdeasEntryRow(adults: query.adults, stamp: true)
+        NavigationLink { EarlyReleaseView() } label: { TileLabel(title: "Release finder") }
+        DestinationIdeasEntryRow(adults: query.adults, tile: true)
     }
 
     // MARK: Latest report

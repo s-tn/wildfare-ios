@@ -45,8 +45,8 @@ struct SettingsView: View {
                     Text("Fares").capsLabel()
                 } footer: {
                     Text(den.isMember
-                         ? "Savings are against the lowest ordinary fare."
-                         : "Savings are against the standard fare.")
+                         ? "Savings are against the lowest regular fare."
+                         : "Savings are against the regular fare.")
                 }
 
                 Section {
@@ -61,7 +61,7 @@ struct SettingsView: View {
                     AccentPicker()
                     Toggle("Match the sky to the weather", isOn: $skyFollowsWeather)
                 } header: {
-                    Text("Look").capsLabel()
+                    Text("Appearance").capsLabel()
                 } footer: {
                     Text("\(skyFollowsWeather ? SkyWeather.shared.summary.map { "Now: \($0). " } ?? "" : "")Weather by [Open-Meteo.com](https://open-meteo.com/)")
                 }
@@ -131,7 +131,7 @@ struct SettingsView: View {
                             Text(tokenProblem).foregroundStyle(Theme.warning)
                         }
                         if status == .tokenRejected {
-                            Text("The server did not accept this token.")
+                            Text("The server didn't accept this token.")
                                 .foregroundStyle(Theme.warning)
                         }
                         Text("The token is kept in this device's Keychain.")
@@ -187,7 +187,7 @@ struct SettingsView: View {
         case .notAllowed:
             return "Allow notifications in the Settings app."
         case .unavailable(let message):
-            return "iOS did not issue a push token: \(message) Alerts still arrive while WildFare is open."
+            return "iOS didn't issue a push token: \(message) Alerts still arrive while WildFare is open."
         case .unknown:
             return "Save an alert to turn notifications on."
         }

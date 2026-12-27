@@ -172,7 +172,7 @@ final class GetHomeStore {
                     failed = line.failed ?? 0
                     checkedAt = .now
                     phase = .finished
-                case "error": throw APIError.server(line.error?.message ?? "The search could not be completed.")
+                case "error": throw APIError.server(line.error?.message ?? "The search couldn't be completed.")
                 default: break
                 }
             }
@@ -441,7 +441,7 @@ struct GetHomeView: View {
         case .finished:
             if store.open.isEmpty {
                 SkyEmpty("No GoWild seats home right now", systemImage: "airplane.departure", description: Text(store.detours > 0
-                    ? "Only long ways round that cost more than an ordinary ticket"
+                    ? "Only longer routes that cost more than a regular fare"
                     : "Not straight home, through another city or from an airport nearby"))
                     .listRowBackground(Color.clear)
             }
@@ -516,7 +516,7 @@ struct GetHomeView: View {
                 } label: {
                     HStack(alignment: .firstTextBaseline, spacing: 10) {
                         VStack(alignment: .leading, spacing: 3) {
-                            Text("Cheapest ordinary fare").foregroundStyle(Theme.ink)
+                            Text("Cheapest regular fare").foregroundStyle(Theme.ink)
                             Text("\(Fmt.dayLabel(flight.departureDate) ?? "") at \(Fmt.time(flight.departureTime))").aside(.subheadline)
                             Text("\(fare.kind.label) fare").aside()
                         }

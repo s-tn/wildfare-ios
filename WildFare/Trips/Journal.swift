@@ -162,13 +162,10 @@ struct JournalSection: View {
                     if let entry = kept.entry {
                         JournalCard(entry: entry)
                     } else {
-                        VStack(alignment: .leading, spacing: 3) {
-                            Text("Keep something from \(Airports.city(kept.place))").font(.serif(.title2)).foregroundStyle(Theme.ink)
-                            Text("A photo and a line, for your map").aside(.subheadline)
-                        }
-                        .padding(.vertical, 4)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .contentShape(Rectangle())
+                        Text("Add a photo and note from \(Airports.city(kept.place))").font(.serif(.title2)).foregroundStyle(Theme.ink)
+                            .padding(.vertical, 4)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .contentShape(Rectangle())
                     }
                 }
                 .buttonStyle(.press)
@@ -262,11 +259,11 @@ struct JournalEditor: View {
                             photo = nil
                             preview = nil
                             entry.photo = nil
-                        } label: { Label("Take the photo off", systemImage: "xmark") }
+                        } label: { Label("Remove photo", systemImage: "xmark") }
                     }
                 }
                 Section {
-                    TextField("A line to remember it by", text: $entry.line, axis: .vertical)
+                    TextField("Note", text: $entry.line, axis: .vertical)
                         .font(.serif(.body))
                         .lineLimit(2...6)
                         .onChange(of: entry.line) { _, line in

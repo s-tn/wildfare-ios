@@ -132,7 +132,7 @@ final class GoNowStore {
             homeFailed = line.homeFailed ?? 0
             checkedAt = .now
             phase = .finished
-        case "error": throw APIError.server(line.error?.message ?? "The search could not be completed.")
+        case "error": throw APIError.server(line.error?.message ?? "The search couldn't be completed.")
         default: break
         }
     }
@@ -293,7 +293,7 @@ struct GoNowView: View {
         let door = way.leaves.addingTimeInterval(-lead)
         let minutes = Int(door.timeIntervalSince(now) / 60)
         let flight = "flies \(Fmt.time(way.flight.departureTime))"
-        if minutes <= 0 { return "Leave this minute, \(flight)" }
+        if minutes <= 0 { return "Leave now, \(flight)" }
         if minutes < 60 { return "Leave within \(minutes) min, \(flight)" }
         return "Leave by \(door.formatted(date: .omitted, time: .shortened)), \(flight)"
     }

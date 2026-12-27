@@ -129,7 +129,7 @@ struct JourneyPanel: View {
     private func notes(_ hops: [Hop]) -> [String] {
         var notes: [String] = []
         if flight.hidesStops {
-            notes.append("\(flight.stopsLabel). The stops' times were not reported.")
+            notes.append("\(flight.stopsLabel). The stops' times weren't reported.")
         }
         if hops.count > 1 {
             let sums = [

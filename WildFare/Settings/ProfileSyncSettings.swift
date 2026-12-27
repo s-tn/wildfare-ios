@@ -38,7 +38,7 @@ struct ProfileSyncSection: View {
                     Text("Couldn't sync: \(message)")
                         .foregroundStyle(Theme.warning)
                     if sync.hasUnsentChanges {
-                        Text("Your changes are safe here until it works.")
+                        Text("Changes stay on this device until sync works.")
                     }
                 }
                 Text(sync.isEnabled

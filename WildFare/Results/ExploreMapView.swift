@@ -308,14 +308,14 @@ struct ExploreMapView: View {
     private var statusText: String {
         if let earlier = run?.earlierNote {
             switch run?.phase {
-            case .failed: return "Search did not complete. \(earlier)."
+            case .failed: return "Search didn't complete. \(earlier)."
             case .stopped: return "Search stopped. \(earlier)."
             default: return "From \(earlier) · checking seats again…"
             }
         }
         if isSearching { return "Still searching live availability" }
         switch run?.phase {
-        case .failed: return "Search did not complete. The list has the details."
+        case .failed: return "Search didn't complete. The list has the details."
         case .stopped: return "Search stopped early. These are the places found so far."
         default: return "Lowest fare at each place. Blue is GoWild."
         }

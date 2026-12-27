@@ -235,7 +235,7 @@ struct EarlyReleaseView: View {
         if recording.routesCheckedEarly == 0 { return "Nothing was checked more than a day ahead yet. \(how)" }
         if report.routes.isEmpty, let origin { return "No route from \(origin) was checked more than a day ahead. \(how)" }
         if report.routes.allSatisfy({ $0.verdict == .learning }) { return "No route has \(report.minDays) days of checks yet. \(how)" }
-        if recording.daysRecorded < 14 { return "Only \(recording.daysRecorded) day\(recording.daysRecorded == 1 ? "" : "s") on record, so take this lightly. \(how)" }
+        if recording.daysRecorded < 14 { return "Only \(recording.daysRecorded) day\(recording.daysRecorded == 1 ? "" : "s") on record. \(how)" }
         return how
     }
 }
@@ -321,7 +321,7 @@ struct EarlyReleaseRouteView: View {
                 } header: {
                     Text("Seen open on upcoming days").capsLabel()
                 } footer: {
-                    Text("Last seen, not live. Tap a day to check it now.")
+                    Text("Last seen, not live.")
                 }
             }
 

@@ -96,7 +96,7 @@ final class TripReportStore {
                             self.phase = .loaded
                         }
                     case "error":
-                        self.runFailure = line.error?.message ?? "The report could not be made."
+                        self.runFailure = line.error?.message ?? "The report couldn't be made."
                     default:
                         break
                     }

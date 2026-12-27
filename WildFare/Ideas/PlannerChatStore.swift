@@ -59,7 +59,7 @@ final class PlannerChatStore {
         case .unreachable(let message):
             return message
         case .ready(let status):
-            if !status.enabled { return status.reason ?? "Ask is not set up on the server." }
+            if !status.enabled { return status.reason ?? "Ask isn't set up on the server." }
             if status.remainingToday == 0 { return status.reason ?? "Today's questions are used up." }
             return nil
         }
@@ -187,7 +187,7 @@ final class PlannerChatStore {
                 ))
             }
         case "error":
-            messages[index].failure = line.error?.message ?? "This answer could not be finished."
+            messages[index].failure = line.error?.message ?? "This answer couldn't be finished."
         default:
             break
         }

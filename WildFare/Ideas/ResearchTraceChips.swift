@@ -114,7 +114,7 @@ struct ResearchTraceChip: View {
         switch page.state {
         case .reading: parts.append("being read")
         case .read: parts.append("read")
-        case .failed: parts.append("could not be read\(page.reason.map { ": \($0)" } ?? "")")
+        case .failed: parts.append("couldn't be read\(page.reason.map { ": \($0)" } ?? "")")
         case .listed: break
         }
         return parts.joined(separator: ", ")

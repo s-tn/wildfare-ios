@@ -220,7 +220,7 @@ struct ServerUsageView: View {
             if let problem = health.pushProblem {
                 // Alerts still show in the app, but nothing reaches the lock screen.
                 Label {
-                    Text("The last notification did not go out, \(problem.at.formatted(.relative(presentation: .named))): \(problem.reason). Alerts still show here.")
+                    Text("The last notification didn't go out, \(problem.at.formatted(.relative(presentation: .named))): \(problem.reason). Alerts still show here.")
                 } icon: {
                     Image(systemName: "exclamationmark.triangle")
                 }

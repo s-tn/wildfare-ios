@@ -140,7 +140,7 @@ struct FlightDetailView: View {
                 Section {
                     PassTrackerLogButton(kind: result.kind, adults: query.adults)
                 } header: {
-                    Text("Afterwards").capsLabel(Theme.ink)
+                    Text("Afterward").capsLabel(Theme.ink)
                 } footer: {
                     Text(quoteNote)
                 }

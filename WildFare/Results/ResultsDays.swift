@@ -200,7 +200,7 @@ struct NoSeatsCard: View {
             // Both ways need a seat, and the way back opens later.
             let back = Blackouts.info(for: query.returnDate, origins: query.destinations, destinations: query.origins)
             if back.mark == .blackout { return "The day home is a blackout date: GoWild can't be used on it." }
-            if !back.isOpen { return "The day home is not open yet. \(back.windowText)" }
+            if !back.isOpen { return "The day home isn't open yet. \(back.windowText)" }
         }
         guard info.isOpen else { return info.windowText }
         if let cap = query.maxPriceDollars { return "None at $\(cap) or less. There may be some for more." }

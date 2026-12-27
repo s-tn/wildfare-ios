@@ -232,30 +232,22 @@ enum DayClock {
 
 // MARK: - Small pieces
 
-/// A way into one of the planning tools: a small word in capitals over a title, on glass.
-struct StampLabel: View {
-    let caps: String
+/// A way into one of the planning tools: its name, on glass.
+struct TileLabel: View {
     let title: String
-    var color: Color = Theme.muted
-    /// Kept so call sites read as before; the tiles no longer tilt.
-    var tilt: Double = 0
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 3) {
-            Text(caps).capsLabel(color)
-                .lineLimit(1)
-            Text(title)
-                .font(.serif(.subheadline))
-                .foregroundStyle(Theme.ink)
-                .lineLimit(2)
-                .multilineTextAlignment(.leading)
-                .minimumScaleFactor(0.8)
-        }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 8)
-        .frame(maxWidth: .infinity, minHeight: 62, alignment: .leading)
-        .glass(radius: Theme.cardRadius, interactive: true)
-        .contentShape(Rectangle())
+        Text(title)
+            .font(.serif(.subheadline))
+            .foregroundStyle(Theme.ink)
+            .lineLimit(2)
+            .multilineTextAlignment(.leading)
+            .minimumScaleFactor(0.8)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 8)
+            .frame(maxWidth: .infinity, minHeight: 62, alignment: .leading)
+            .glass(radius: Theme.cardRadius, interactive: true)
+            .contentShape(Rectangle())
     }
 }
 

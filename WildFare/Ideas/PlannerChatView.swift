@@ -129,14 +129,10 @@ struct PlannerChatView: View {
 
     private var emptyState: some View {
         VStack(alignment: .leading, spacing: 16) {
-            VStack(alignment: .leading, spacing: 6) {
-                Text("Where to?")
-                    .font(.serif(.largeTitle))
-                    .foregroundStyle(Theme.ink)
-                    .accessibilityAddTraits(.isHeader)
-                Text("Ask in your own words.")
-                    .aside()
-            }
+            Text("Ask about a trip")
+                .font(.serif(.largeTitle))
+                .foregroundStyle(Theme.ink)
+                .accessibilityAddTraits(.isHeader)
 
             if store.blockedReason == nil {
                 VStack(alignment: .leading, spacing: 8) {

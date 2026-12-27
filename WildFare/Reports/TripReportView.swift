@@ -203,7 +203,7 @@ struct TripReportView: View {
         var line = "\(settings.schedule.whenLabel), \(settings.schedule.daysLabel.lowercased())"
         if let next = settings.nextRun { line += " · next \(TripReportDate.midLabel(next))" }
         if settings.schedule.updates, let check = settings.lastCheck, let at = TripReportDate.parse(check.at) {
-            let found = !check.ok ? "the search did not answer" : check.changed ? "found changes" : "nothing new"
+            let found = !check.ok ? "the search didn't answer" : check.changed ? "found changes" : "nothing new"
             line += "\nLast look \(TripReportDate.midLabel(at)): \(found)"
         }
         return line

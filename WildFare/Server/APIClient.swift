@@ -278,7 +278,7 @@ struct APIClient {
         var pushProblem: String? {
             guard let failed = pushFailedAtMs, failed > (pushDeliveredAtMs ?? 0) else { return nil }
             let when = Date(timeIntervalSince1970: failed / 1000).formatted(.relative(presentation: .named))
-            return "The last notification did not reach your phones (\(when)). Alerts still show here."
+            return "The last notification didn't reach your phones (\(when)). Alerts still show here."
         }
 
         /// The server wants a token and this request did not carry one it could check.

@@ -110,7 +110,7 @@ final class ThereAndBackStore {
                     settlePending()
                     phase = .finished
                 case "error":
-                    throw APIError.server(line.error?.message ?? "The search could not be completed.")
+                    throw APIError.server(line.error?.message ?? "The search couldn't be completed.")
                 default:
                     break
                 }

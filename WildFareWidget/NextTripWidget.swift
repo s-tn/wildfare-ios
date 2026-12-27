@@ -118,7 +118,7 @@ struct NextTripFace: View {
     private var nothing: some View {
         VStack(alignment: .leading, spacing: 4) {
             caps("Next trip")
-            Text("Nothing booked")
+            Text("No trips booked")
                 .font(.system(.title3, design: .serif))
                 .foregroundStyle(CardLook.ink)
             Spacer(minLength: 0)

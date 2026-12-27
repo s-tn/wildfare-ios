@@ -124,18 +124,18 @@ struct DestinationIdeasEntryRow: View {
     private let airport: String?
     private let arrival: Date?
     private let adults: Int
-    /// Drawn as a stamp for the home screen's Plan grid, not as a list row.
-    private let stamp: Bool
+    /// Drawn as a tile for the home screen's Plan grid, not as a list row.
+    private let tile: Bool
 
     @Environment(AlertsStore.self) private var alerts
     @State private var showing = false
 
     /// From anywhere: the form starts empty.
-    init(adults: Int = 1, stamp: Bool = false) {
+    init(adults: Int = 1, tile: Bool = false) {
         airport = nil
         arrival = nil
         self.adults = adults
-        self.stamp = stamp
+        self.tile = tile
     }
 
     /// From a flight: the form starts at that flight's destination and arrival time.
@@ -143,7 +143,7 @@ struct DestinationIdeasEntryRow: View {
         airport = flight.destination
         arrival = LayoverTime.wallDate(date: flight.arrivalDate, time: flight.arrivalTime)
         self.adults = adults
-        stamp = false
+        tile = false
     }
 
     var body: some View {
@@ -155,8 +155,8 @@ struct DestinationIdeasEntryRow: View {
             Button {
                 showing = true
             } label: {
-                if stamp {
-                    StampLabel(caps: "Ideas", title: "Things to do", color: Theme.ember, tilt: -1)
+                if tile {
+                    TileLabel(title: "Things to do")
                 } else {
                     Label(
                         airport.map { "Ideas for your time in \(Airports.city($0))" } ?? "Ideas for a destination",
