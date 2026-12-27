@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WildFare glass directions</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#07080c;color:#e9ecf5;font-family:-apple-system,"SF Pro Display","Helvetica Neue",sans-serif;padding:32px 20px 48px}
+h1{font-size:22px;font-weight:600;margin-bottom:6px}
+.sub{color:#8b91a6;font-size:14px;margin-bottom:28px}
+.row{display:flex;gap:28px;flex-wrap:wrap;justify-content:center}
+.col{width:300px}
+.col h2{font-size:16px;font-weight:600;margin:14px 0 4px}
+.col p{font-size:13px;line-height:1.5;color:#9aa0b5}
+.phone{position:relative;width:300px;height:620px;border-radius:44px;overflow:hidden;border:1px solid rgba(255,255,255,.14)}
+.bg{position:absolute;inset:0}
+.blob{position:absolute;border-radius:50%;filter:blur(50px)}
+.ui{position:absolute;inset:0;padding:54px 14px 0;display:flex;flex-direction:column;gap:10px}
+.glass{backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);border-radius:24px}
+.search{padding:12px 16px;font-size:14px;display:flex;justify-content:space-between;align-items:center}
+.search b{font-weight:600}
+.chips{display:flex;gap:6px}
+.chip{padding:6px 11px;border-radius:99px;font-size:11px;font-weight:600}
+.card{padding:14px 16px}
+.top{display:flex;justify-content:space-between;font-size:10px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+.legs{display:flex;align-items:center;gap:10px}
+.t{font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1}
+.t small{font-size:10px;font-weight:600;margin-left:2px}
+.code{font-size:11px;margin-top:4px}
+.mid{flex:1;text-align:center}
+.dur{font-size:12px;font-weight:700;margin-bottom:5px}
+.line{height:2px;border-radius:2px;position:relative}
+.line i{position:absolute;top:-3px;width:8px;height:8px;border-radius:50%}
+.line i:first-child{left:-2px}.line i:last-child{right:-2px}
+.stops{font-size:10px;margin-top:5px}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:10px}
+.tag{font-size:10px;font-weight:700;padding:4px 9px;border-radius:99px}
+.price{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.tabs{position:absolute;left:40px;right:40px;bottom:18px;height:54px;border-radius:99px;display:flex;justify-content:space-around;align-items:center;font-size:10px;font-weight:600}
+.tabs span{padding:8px 12px;border-radius:99px}
+svg.arc{position:absolute;inset:0;width:100%;height:100%}
+
+/* A — Aurora */
+.a .bg{background:linear-gradient(160deg,#0a0f2c,#12072b 55%,#041a24)}
+.a .glass{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 12px 30px rgba(0,0,0,.35)}
+.a .muted{color:rgba(233,236,245,.6)}
+.a .chip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16)}
+.a .chip.on{background:linear-gradient(90deg,#5ee7ff,#a78bfa);color:#0a0f2c;border:0}
+.a .line{background:linear-gradient(90deg,#5ee7ff,#a78bfa);box-shadow:0 0 10px #7cc6ff}
+.a .line i{background:#fff;box-shadow:0 0 8px #5ee7ff}
+.a .dur{color:#9be8ff}
+.a .foot{border-top:1px solid rgba(255,255,255,.12)}
+.a .tag{background:rgba(94,231,255,.16);color:#9be8ff}
+.a .price{background:linear-gradient(90deg,#5ee7ff,#c4a8ff);-webkit-background-clip:text;color:transparent}
+.a .tabs .on{background:rgba(255,255,255,.16)}
+
+/* B — Cockpit */
+.b .bg{background:#05070a;background-image:linear-gradient(rgba(120,255,200,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(120,255,200,.06) 1px,transparent 1px);background-size:30px 30px}
+.b{font-family:"SF Mono",ui-monospace,Menlo,monospace}
+.b .glass{background:rgba(14,22,24,.55);border:1px solid rgba(120,255,200,.28);border-radius:14px;box-shadow:0 0 0 1px rgba(0,0,0,.6),0 0 24px rgba(60,255,180,.07)}
+.b .muted{color:rgba(190,230,215,.55)}
+.b .chip{border:1px solid rgba(120,255,200,.3);border-radius:6px;color:#9fe}
+.b .chip.on{background:#7dffc8;color:#04110c}
+.b .t{font-weight:600;color:#eafff7}
+.b .line{background:repeating-linear-gradient(90deg,#7dffc8 0 6px,transparent 6px 10px)}
+.b .line i{background:#05070a;border:2px solid #7dffc8;border-radius:2px}
+.b .dur{color:#ffc24a}
+.b .foot{border-top:1px dashed rgba(120,255,200,.25)}
+.b .tag{border:1px solid #ffc24a;color:#ffc24a;border-radius:4px}
+.b .price{color:#7dffc8;text-shadow:0 0 12px rgba(125,255,200,.5);font-weight:700}
+.b .tabs{border-radius:14px}
+.b .tabs span{border-radius:6px}
+.b .tabs .on{background:rgba(125,255,200,.16);color:#7dffc8}
+
+/* C — Daylight */
+.c{color:#0f1b2d}
+.c .bg{background:linear-gradient(180deg,#8ec5ff,#cfe6ff 45%,#ffe3cf)}
+.c .glass{background:rgba(255,255,255,.34);border:1px solid rgba(255,255,255,.75);box-shadow:inset 0 1px 0 #fff,inset 0 -8px 16px rgba(255,255,255,.2),0 14px 30px rgba(40,80,140,.18)}
+.c .muted{color:rgba(15,27,45,.55)}
+.c .chip{background:rgba(255,255,255,.4);border:1px solid rgba(255,255,255,.8)}
+.c .chip.on{background:#0f1b2d;color:#fff;border:0}
+.c .line{background:#0f1b2d}
+.c .line i{background:#fff;border:2px solid #0f1b2d}
+.c .dur{color:#0f1b2d}
+.c .foot{border-top:1px solid rgba(15,27,45,.1)}
+.c .tag{background:rgba(255,92,40,.14);color:#c43d12}
+.c .price{color:#e8501c}
+.c .tabs .on{background:rgba(255,255,255,.7)}
+</style>
+</head>
+<body>
+<h1>WildFare — three glass directions</h1>
+<p class="sub">Same screen (results over the live map) in each style. Pick one, or mix parts.</p>
+<div class="row">
+
+<div class="col a">
+ <div class="phone">
+  <div class="bg">
+   <div class="blob" style="width:240px;height:240px;background:#3b5bff;top:-40px;left:-70px;opacity:.7"></div>
+   <div class="blob" style="width:220px;height:220px;background:#b23bff;top:200px;right:-90px;opacity:.6"></div>
+   <div class="blob" style="width:240px;height:240px;background:#00d4c8;bottom:-60px;left:-40px;opacity:.5"></div>
+   <svg class="arc" viewBox="0 0 300 620"><path d="M40 430 Q150 250 262 330" fill="none" stroke="#7cc6ff" stroke-width="1.5" opacity=".7"/><circle cx="40" cy="430" r="4" fill="#fff"/><circle cx="262" cy="330" r="4" fill="#fff"/></svg>
+  </div>
+  <div class="ui">
+   <div class="glass search"><span><b>DEN</b> → anywhere</span><span class="muted">Tue Dec 8</span></div>
+   <div class="chips"><span class="chip on">GoWild</span><span class="chip">Nonstop</span><span class="chip">Cheapest</span></div>
+   <div class="glass card">
+    <div class="top muted"><span>Tue Dec 8</span><span>F9 1184</span></div>
+    <div class="legs"><div><div class="t">11:10<small>AM</small></div><div class="code muted">DEN</div></div>
+     <div class="mid"><div class="dur">2h 34m</div><div class="line"><i></i><i></i></div><div class="stops muted">Nonstop</div></div>
+     <div style="text-align:right"><div class="t">12:44<small>PM</small></div><div class="code muted">LAS</div></div></div>
+    <div class="foot"><span class="tag">GoWild · 6 seats</span><span class="price">$15.07</span></div>
+   </div>
+   <div class="glass card">
+    <div class="top muted"><span>Tue Dec 8</span><span>F9 402</span></div>
+    <div class="legs"><div><div class="t">6:05<small>PM</small></div><div class="code muted">DEN</div></div>
+     <div class="mid"><div class="dur">3h 51m</div><div class="line"><i></i><i></i></div><div class="stops muted">Nonstop</div></div>
+     <div style="text-align:right"><div class="t">11:56<small>PM</small></div><div class="code muted">MCO</div></div></div>
+    <div class="foot"><span class="tag">GoWild · 2 left</span><span class="price">$15.07</span></div>
+   </div>
+  </div>
+  <div class="glass tabs"><span class="on">Explore</span><span>Trips</span><span>Planner</span></div>
+ </div>
+ <h2>A · Aurora</h2>
+ <p>Dark first. Slow-moving color fields behind frosted panels, cyan-to-violet glow on route lines and prices. The map becomes a dark globe with lit arcs.</p>
+</div>
+
+<div class="col b">
+ <div class="phone">
+  <div class="bg"><svg class="arc" viewBox="0 0 300 620"><path d="M40 430 Q150 250 262 330" fill="none" stroke="#7dffc8" stroke-width="1" stroke-dasharray="4 4"/><rect x="36" y="426" width="8" height="8" fill="none" stroke="#7dffc8"/><rect x="258" y="326" width="8" height="8" fill="none" stroke="#ffc24a"/></svg></div>
+  <div class="ui">
+   <div class="glass search"><span><b>DEN</b> &gt; ANY</span><span class="muted">08 DEC</span></div>
+   <div class="chips"><span class="chip on">GOWILD</span><span class="chip">NONSTOP</span><span class="chip">CHEAP</span></div>
+   <div class="glass card">
+    <div class="top muted"><span>08 DEC</span><span>F9 1184</span></div>
+    <div class="legs"><div><div class="t">11:10</div><div class="code muted">DEN</div></div>
+     <div class="mid"><div class="dur">02H 34M</div><div class="line"><i></i><i></i></div><div class="stops muted">NONSTOP</div></div>
+     <div style="text-align:right"><div class="t">12:44</div><div class="code muted">LAS</div></div></div>
+    <div class="foot"><span class="tag">GOWILD 6</span><span class="price">$15.07</span></div>
+   </div>
+   <div class="glass card">
+    <div class="top muted"><span>08 DEC</span><span>F9 402</span></div>
+    <div class="legs"><div><div class="t">18:05</div><div class="code muted">DEN</div></div>
+     <div class="mid"><div class="dur">03H 51M</div><div class="line"><i></i><i></i></div><div class="stops muted">NONSTOP</div></div>
+     <div style="text-align:right"><div class="t">23:56</div><div class="code muted">MCO</div></div></div>
+    <div class="foot"><span class="tag">GOWILD 2</span><span class="price">$15.07</span></div>
+   </div>
+  </div>
+  <div class="glass tabs"><span class="on">EXPLORE</span><span>TRIPS</span><span>PLAN</span></div>
+ </div>
+ <h2>B · Flight deck</h2>
+ <p>Near-black instrument panel. Thin lit outlines, monospaced numerals, mint for live data and amber for warnings. Most distinctive, least friendly.</p>
+</div>
+
+<div class="col c">
+ <div class="phone">
+  <div class="bg">
+   <div class="blob" style="width:220px;height:220px;background:#fff;top:60px;right:-80px;opacity:.7"></div>
+   <div class="blob" style="width:240px;height:240px;background:#ff9d6c;bottom:-80px;left:-60px;opacity:.6"></div>
+   <svg class="arc" viewBox="0 0 300 620"><path d="M40 430 Q150 250 262 330" fill="none" stroke="#0f1b2d" stroke-width="1.5" opacity=".5"/><circle cx="40" cy="430" r="4" fill="#0f1b2d"/><circle cx="262" cy="330" r="4" fill="#e8501c"/></svg>
+  </div>
+  <div class="ui">
+   <div class="glass search"><span><b>DEN</b> → anywhere</span><span class="muted">Tue Dec 8</span></div>
+   <div class="chips"><span class="chip on">GoWild</span><span class="chip">Nonstop</span><span class="chip">Cheapest</span></div>
+   <div class="glass card">
+    <div class="top muted"><span>Tue Dec 8</span><span>F9 1184</span></div>
+    <div class="legs"><div><div class="t">11:10<small>AM</small></div><div class="code muted">DEN</div></div>
+     <div class="mid"><div class="dur">2h 34m</div><div class="line"><i></i><i></i></div><div class="stops muted">Nonstop</div></div>
+     <div style="text-align:right"><div class="t">12:44<small>PM</small></div><div class="code muted">LAS</div></div></div>
+    <div class="foot"><span class="tag">GoWild · 6 seats</span><span class="price">$15.07</span></div>
+   </div>
+   <div class="glass card">
+    <div class="top muted"><span>Tue Dec 8</span><span>F9 402</span></div>
+    <div class="legs"><div><div class="t">6:05<small>PM</small></div><div class="code muted">DEN</div></div>
+     <div class="mid"><div class="dur">3h 51m</div><div class="line"><i></i><i></i></div><div class="stops muted">Nonstop</div></div>
+     <div style="text-align:right"><div class="t">11:56<small>PM</small></div><div class="code muted">MCO</div></div></div>
+    <div class="foot"><span class="tag">GoWild · 2 left</span><span class="price">$15.07</span></div>
+   </div>
+  </div>
+  <div class="glass tabs"><span class="on">Explore</span><span>Trips</span><span>Planner</span></div>
+ </div>
+ <h2>C · Sky glass</h2>
+ <p>Light. Clear, bright panels with strong edge highlights over a sky that shifts with the departure time (dawn, day, dusk, night). Keeps the ember accent.</p>
+</div>
+
+</div>
+</body>
+</html>

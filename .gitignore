@@ -1,0 +1,13 @@
+# Your own signing team (see Signing.xcconfig)
+Signing.local.xcconfig
+# Build output
+build/
+build-*/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+.DS_Store
+# Secrets never belong here
+.env
+.env.*
+*.p8

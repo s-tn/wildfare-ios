@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WildFare sky glass, practical</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#eef2f7;color:#0f1b2d;font-family:-apple-system,"SF Pro Display","Helvetica Neue",sans-serif;padding:32px 20px 48px}
+h1{font-size:22px;font-weight:600;margin-bottom:6px}
+.sub{color:#5b667a;font-size:14px;margin-bottom:28px}
+.row{display:flex;gap:26px;flex-wrap:wrap;justify-content:center}
+.col{width:300px}
+.col h2{font-size:16px;font-weight:600;margin:14px 0 4px}
+.col p{font-size:13px;line-height:1.5;color:#5b667a}
+.phone{position:relative;width:300px;height:640px;border-radius:44px;overflow:hidden;box-shadow:0 20px 50px rgba(30,60,110,.25)}
+.bg{position:absolute;inset:0;background:linear-gradient(180deg,#7fbcff,#cfe6ff 50%,#f4f8ff)}
+.dusk .bg{background:linear-gradient(180deg,#5a6fc0,#d58aa5 55%,#ffc79a)}
+.blob{position:absolute;border-radius:50%;filter:blur(46px);background:#fff}
+.ui{position:absolute;inset:0;padding:50px 12px 0;display:flex;flex-direction:column;gap:8px}
+.glass{backdrop-filter:blur(20px) saturate(170%);-webkit-backdrop-filter:blur(20px) saturate(170%);background:rgba(255,255,255,.38);border:1px solid rgba(255,255,255,.8);box-shadow:inset 0 1px 0 #fff,0 12px 26px rgba(40,80,140,.16);border-radius:22px}
+.solid{background:rgba(255,255,255,.72)}
+.muted{color:rgba(15,27,45,.58)}
+.caps{font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+.pill{border-radius:99px}
+.ember{color:#e8501c}
+.chips{display:flex;gap:6px}
+.chip{padding:6px 10px;border-radius:99px;font-size:11px;font-weight:600;background:rgba(255,255,255,.45);border:1px solid rgba(255,255,255,.85);white-space:nowrap}
+.chip.on{background:#0f1b2d;color:#fff;border-color:#0f1b2d}
+.srow{display:flex;align-items:center;gap:10px;padding:9px 0}
+.srow+.srow{border-top:1px solid rgba(15,27,45,.08)}
+.srow .code{width:38px;font-weight:800;font-size:13px}
+.srow .city{flex:1;font-size:13px;font-weight:600}
+.srow .city small{display:block;font-weight:400;font-size:11px}
+.srow .p{font-weight:800;font-size:15px}
+.seg{display:flex;border-radius:99px;padding:3px;font-size:11px;font-weight:700}
+.seg span{flex:1;text-align:center;padding:6px 0;border-radius:99px}
+.seg .on{background:#fff;box-shadow:0 2px 6px rgba(40,80,140,.2)}
+.days{display:flex;gap:5px}
+.day{flex:1;text-align:center;padding:7px 0;border-radius:14px;font-size:10px;background:rgba(255,255,255,.4);border:1px solid rgba(255,255,255,.8)}
+.day b{display:block;font-size:13px}
+.day i{font-style:normal;font-weight:700;color:#c43d12}
+.day.on{background:#0f1b2d;color:#fff;border-color:#0f1b2d}
+.day.on i{color:#ffb089}
+.f{padding:11px 14px}
+.f .legs{display:flex;align-items:center;gap:8px}
+.t{font-size:19px;font-weight:700;letter-spacing:-.02em}
+.t small{font-size:9px;font-weight:600;margin-left:1px}
+.mid{flex:1;text-align:center;font-size:10px}
+.line{height:2px;background:#0f1b2d;border-radius:2px;margin:3px 0;position:relative}
+.line i{position:absolute;top:-3px;width:8px;height:8px;border-radius:50%;background:#fff;border:2px solid #0f1b2d}
+.line i:first-child{left:-2px}.line i:last-child{right:-2px}
+.line u{position:absolute;top:-3px;left:calc(50% - 4px);width:8px;height:8px;border-radius:50%;background:#fff;border:2px solid #e8501c}
+.meta{display:flex;justify-content:space-between;align-items:center;margin-top:7px;font-size:11px}
+.tag{font-size:10px;font-weight:700;padding:3px 8px;border-radius:99px;background:rgba(232,80,28,.14);color:#c43d12}
+.tag.grey{background:rgba(15,27,45,.08);color:#0f1b2d}
+.price{font-size:17px;font-weight:800;color:#e8501c}
+.price.ink{color:#0f1b2d}
+.tabs{position:absolute;left:36px;right:36px;bottom:16px;height:52px;border-radius:99px;display:flex;justify-content:space-around;align-items:center;font-size:10px;font-weight:600}
+.tabs span{padding:8px 12px;border-radius:99px}
+.tabs .on{background:rgba(255,255,255,.75)}
+.kv{display:flex;justify-content:space-between;font-size:12px;padding:8px 0}
+.kv+.kv{border-top:1px solid rgba(15,27,45,.08)}
+.step{display:flex;gap:10px;font-size:12px;padding:5px 0}
+.step .tm{width:58px;font-weight:700}
+.lay{margin:2px 0 2px 68px;font-size:11px;font-weight:600;color:#c43d12}
+.btns{display:flex;gap:8px;margin-top:auto;margin-bottom:20px}
+.btn{flex:1;text-align:center;padding:13px 0;font-weight:700;font-size:13px;border-radius:99px}
+.btn.pri{flex:2;background:#0f1b2d;color:#fff}
+.map text{font-family:-apple-system,sans-serif;font-weight:700;font-size:8px}
+</style>
+</head>
+<body>
+<h1>Sky glass — practical pass</h1>
+<p class="sub">Same glass and sky, with a real US map and everything you need reachable in one tap.</p>
+<div class="row">
+
+<div class="col">
+ <div class="phone">
+  <div class="bg"><div class="blob" style="width:200px;height:160px;top:60px;right:-90px;opacity:.75"></div></div>
+  <div class="ui">
+   <div class="glass" style="padding:10px 12px">
+    <div style="display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700"><span>Denver <span class="muted">→</span> Anywhere</span><span class="chip">Tue Dec 8</span></div>
+    <div class="seg glass" style="margin-top:8px;box-shadow:none;background:rgba(15,27,45,.07);border:0"><span class="on">One way</span><span>Round trip</span><span>Open jaw</span></div>
+   </div>
+   <svg class="map" viewBox="-8 -10 276 180" style="width:100%;margin-top:2px">
+    <path d="M1 4 L132 0 L156 7 L178 17 L187 27 L185 47 L202 41 L216 33 L235 27 L246 11 L255 27 L242 37 L242 49 L224 57 L218 73 L216 93 L205 101 L194 117 L197 147 L196 159 L190 153 L186 137 L180 127 L163 125 L156 132 L136 130 L122 153 L112 143 L103 128 L97 133 L81 115 L62 118 L45 110 L35 110 L20 97 L11 75 L3 57 L2 40 Z" fill="rgba(255,255,255,.42)" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/>
+    <g fill="none" stroke="#0f1b2d" stroke-width=".8" opacity=".45">
+     <path d="M89 61 Q50 20 12 11"/><path d="M89 61 Q62 62 43 86"/><path d="M89 61 Q130 40 163 47"/><path d="M89 61 Q150 80 192 137"/><path d="M89 61 Q160 30 225 55"/><path d="M89 61 Q110 80 123 107"/><path d="M89 61 Q70 80 57 104"/><path d="M89 61 Q135 70 179 103"/>
+    </g>
+    <circle cx="89" cy="61" r="4.5" fill="#0f1b2d"/><circle cx="89" cy="61" r="9" fill="none" stroke="#0f1b2d" opacity=".3"/>
+    <g fill="#e8501c"><circle cx="12" cy="11" r="3"/><circle cx="43" cy="86" r="3"/><circle cx="163" cy="47" r="3"/><circle cx="192" cy="137" r="3"/><circle cx="123" cy="107" r="3"/><circle cx="57" cy="104" r="3"/></g>
+    <g fill="#0f1b2d" opacity=".45"><circle cx="225" cy="55" r="3"/><circle cx="179" cy="103" r="3"/><circle cx="11" cy="76" r="2.5"/></g>
+    <g fill="#0f1b2d"><text x="17" y="9">SEA $15</text><text x="20" y="82">LAS $15</text><text x="150" y="42">ORD $15</text><text x="163" y="147">MCO $15</text><text x="127" y="116">DFW $15</text><text x="38" y="116">PHX $15</text><text x="212" y="50" opacity=".6">LGA $89</text><text x="165" y="98" opacity=".6">ATL $49</text><text x="96" y="58">DEN</text></g>
+   </svg>
+   <div class="chips" style="justify-content:center;font-size:10px"><span class="chip"><span class="ember">●</span> GoWild open</span><span class="chip"><span class="muted">●</span> Cash fare only</span></div>
+   <div class="glass solid" style="padding:10px 14px 4px;margin-top:auto;margin-bottom:78px;border-radius:26px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:14px">41 places · 6 GoWild</b><span class="caps muted">Cheapest first</span></div>
+    <div class="srow"><span class="code">LAS</span><span class="city">Las Vegas<small class="muted">3 flights · from 6:15 AM</small></span><span class="p ember">$15</span></div>
+    <div class="srow"><span class="code">MCO</span><span class="city">Orlando<small class="muted">2 flights · 2 seats left</small></span><span class="p ember">$15</span></div>
+    <div class="srow"><span class="code">ATL</span><span class="city">Atlanta<small class="muted">Discount Den</small></span><span class="p">$49</span></div>
+   </div>
+  </div>
+  <div class="glass tabs"><span class="on">Explore</span><span>Trips</span><span>Planner</span><span>Watching</span></div>
+ </div>
+ <h2>1 · Home</h2>
+ <p>A frosted US map with airports where they are. Orange dots have GoWild seats, grey ones only cash fares. Tap a dot or a row. The list sheet drags up to full height.</p>
+</div>
+
+<div class="col">
+ <div class="phone">
+  <div class="bg"><div class="blob" style="width:220px;height:180px;top:200px;left:-100px;opacity:.7"></div></div>
+  <div class="ui">
+   <div class="glass pill" style="padding:10px 14px;font-size:13px;display:flex;justify-content:space-between"><span>‹ &nbsp;<b>DEN</b> → <b>MCO</b> Orlando</span><span class="muted">One way</span></div>
+   <div class="days">
+    <div class="day">Mon<b>7</b><i>$15</i></div><div class="day on">Tue<b>8</b><i>$15</i></div><div class="day">Wed<b>9</b><span class="muted">$49</span></div><div class="day">Thu<b>10</b><i>$15</i></div><div class="day">Fri<b>11</b><span class="muted">—</span></div>
+   </div>
+   <div class="chips"><span class="chip on">GoWild only</span><span class="chip">Nonstop</span><span class="chip">Depart ▾</span><span class="chip">Sort ▾</span></div>
+   <div class="caps muted" style="margin:4px 4px 0">Morning</div>
+   <div class="glass f">
+    <div class="legs"><span class="t">6:10<small>AM</small></span><div class="mid"><b>3h 48m</b><div class="line"><i></i><i></i></div>Nonstop</div><span class="t">11:58<small>AM</small></span></div>
+    <div class="meta"><span><span class="tag">GoWild</span> <span class="muted">6 seats</span></span><span class="price">$15.07</span></div>
+   </div>
+   <div class="caps muted" style="margin:4px 4px 0">Evening</div>
+   <div class="glass f">
+    <div class="legs"><span class="t">6:05<small>PM</small></span><div class="mid"><b>3h 51m</b><div class="line"><i></i><i></i></div>Nonstop</div><span class="t">11:56<small>PM</small></span></div>
+    <div class="meta"><span><span class="tag">GoWild</span> <b class="ember">2 left ↓</b></span><span class="price">$15.07</span></div>
+   </div>
+   <div class="glass f">
+    <div class="legs"><span class="t">7:40<small>PM</small></span><div class="mid"><b>6h 12m</b><div class="line"><i></i><u></u><i></i></div>1 stop · ATL 1h 05m</div><span class="t">3:52<small>AM</small><small class="ember">+1</small></span></div>
+    <div class="meta"><span><span class="tag grey">Discount Den</span> <span class="muted">No GoWild</span></span><span class="price ink">$49.00</span></div>
+   </div>
+  </div>
+  <div class="glass tabs"><span class="on">Explore</span><span>Trips</span><span>Planner</span><span>Watching</span></div>
+ </div>
+ <h2>2 · Results</h2>
+ <p>A date strip shows the lowest fare each day so you can shift days in one tap. Filters stay on screen. Rows are tighter: three and a half fit where two did.</p>
+</div>
+
+<div class="col dusk">
+ <div class="phone">
+  <div class="bg"><div class="blob" style="width:160px;height:160px;background:#ffe0b0;top:80px;right:20px;opacity:.8"></div></div>
+  <div class="ui">
+   <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:#fff;padding:0 4px"><span>‹ Results</span><span>Share</span></div>
+   <svg viewBox="0 0 276 96" style="width:100%"><path d="M22 76 Q138 -20 254 76" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="2 5" stroke-linecap="round"/><circle cx="22" cy="76" r="4" fill="#fff"/><circle cx="254" cy="76" r="4" fill="#fff"/><circle cx="138" cy="28" r="4" fill="#fff" stroke="#e8501c" stroke-width="2"/><g fill="#fff" font-family="-apple-system,sans-serif" font-weight="800"><text x="8" y="94" font-size="13">DEN</text><text x="236" y="94" font-size="13">MCO</text><text x="126" y="16" font-size="9">ATL</text></g></svg>
+   <div class="glass solid" style="padding:10px 14px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px"><b style="font-size:15px">6h 12m total</b><span class="muted" style="font-size:11px">Tue Dec 8</span></div>
+    <div class="step"><span class="tm">7:40 PM</span><span><b>Denver</b> · F9 2210</span></div>
+    <div class="step"><span class="tm">12:35 AM</span><span><b>Atlanta</b> <span class="muted">· 2h 55m flight</span></span></div>
+    <div class="lay">1h 05m layover · same terminal</div>
+    <div class="step"><span class="tm">1:40 AM</span><span><b>Atlanta</b> · F9 1716</span></div>
+    <div class="step"><span class="tm">3:52 AM</span><span><b>Orlando</b> <span class="ember">+1 day</span></span></div>
+   </div>
+   <div class="glass solid" style="padding:4px 14px">
+    <div class="kv"><span class="muted">GoWild</span><b>Not available</b></div>
+    <div class="kv"><span class="muted">Discount Den</span><b>$49.00</b></div>
+    <div class="kv"><span class="muted">Standard</span><b>$68.00</b></div>
+    <div class="kv"><span class="muted">Seats trend</span><b class="ember">9 → 4 today</b></div>
+   </div>
+   <div class="btns"><div class="btn glass">Watch</div><div class="btn pri">Book on Frontier</div></div>
+  </div>
+ </div>
+ <h2>3 · Flight detail</h2>
+ <p>The arc stays as a small header. Below it, a plain timeline with layovers called out, every fare side by side, and Watch next to Book.</p>
+</div>
+
+</div>
+</body>
+</html>
