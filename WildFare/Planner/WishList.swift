@@ -464,7 +464,7 @@ private struct WishForm: View {
                 }
                 Section {
                     Button(saving ? "Saving…" : "Save") { Task { await save() } }
-                        .buttonStyle(PrimaryButtonStyle(lifted: false))
+                        .buttonStyle(PrimaryButtonStyle())
                         .disabled(saving || draft.problem != nil)
                         .listRowBackground(Color.clear)
                         .listRowInsets(EdgeInsets(top: 8, leading: 8, bottom: 8, trailing: 8))

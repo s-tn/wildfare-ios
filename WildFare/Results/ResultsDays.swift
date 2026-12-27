@@ -138,7 +138,7 @@ struct DayRow: View {
             .padding(.vertical, 8)
             .background {
                 if isChosen {
-                    RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Theme.ink)
+                    RoundedRectangle(cornerRadius: Theme.cardRadius, style: .continuous).fill(Theme.ink)
                         .matchedGeometryEffect(id: "day", in: space)
                 }
             }

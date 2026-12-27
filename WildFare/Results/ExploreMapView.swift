@@ -294,7 +294,7 @@ struct ExploreMapView: View {
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 10)
-        .frostedGlass(radius: 16)
+        .frostedGlass(radius: Theme.cardRadius)
         .padding(.horizontal)
         .padding(.top, 8)
     }
@@ -387,7 +387,7 @@ struct ExploreMapView: View {
             flightsLink(place)
         }
         .padding(14)
-        .frostedGlass(radius: 16)
+        .frostedGlass(radius: Theme.cardRadius)
         .padding(.horizontal)
         .padding(.bottom, 8)
     }
@@ -441,7 +441,7 @@ struct ExploreMapView: View {
             }
             .frame(maxWidth: .infinity)
             .padding(14)
-            .frostedGlass(radius: 16)
+            .frostedGlass(radius: Theme.cardRadius)
             .padding(.horizontal)
             .padding(.bottom, 8)
         } else if !isSearching {
@@ -449,7 +449,7 @@ struct ExploreMapView: View {
                 .font(.subheadline)
                 .frame(maxWidth: .infinity)
                 .padding(14)
-                .frostedGlass(radius: 16)
+                .frostedGlass(radius: Theme.cardRadius)
                 .padding(.horizontal)
                 .padding(.bottom, 8)
         }
@@ -484,9 +484,9 @@ private struct FarePin: View {
         .padding(.horizontal, small ? 4 : 7)
         .padding(.vertical, small ? 1 : 3)
         .foregroundStyle(goWild ? Color.white : Color.primary)
-        .background(goWild ? Theme.accentFill : Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: small ? 6 : 8))
+        .background(goWild ? Theme.accentFill : Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: Theme.smallRadius))
         .overlay {
-            RoundedRectangle(cornerRadius: small ? 6 : 8)
+            RoundedRectangle(cornerRadius: Theme.smallRadius)
                 .strokeBorder(selected ? Color.primary : Color.white.opacity(0.8), lineWidth: selected ? 2 : 1)
         }
         .scaleEffect(selected ? 1.2 : 1)

@@ -278,7 +278,7 @@ struct PassMapPicture: Transferable {
                     HStack(spacing: 8) {
                         ForEach(Array(photos.enumerated()), id: \.offset) { _, photo in
                             Color.clear.frame(height: 110).overlay { Image(uiImage: photo).resizable().scaledToFill() }
-                                .clipShape(RoundedRectangle(cornerRadius: 4))
+                                .clipShape(RoundedRectangle(cornerRadius: Theme.smallRadius))
                         }
                     }
                     .padding(.top, 8)

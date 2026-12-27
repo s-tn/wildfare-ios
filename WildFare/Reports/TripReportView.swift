@@ -185,7 +185,7 @@ struct TripReportView: View {
                 }
                 .padding(.horizontal, 14)
                 .padding(.vertical, 4)
-                .glass(radius: 16)
+                .glass(radius: Theme.cardRadius)
             }
 
             if let failure = store.runFailure {
@@ -555,7 +555,7 @@ private struct TripReportBody: View {
                 .foregroundStyle(Theme.noteInk)
                 .padding(10)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .background(Theme.noteFill, in: RoundedRectangle(cornerRadius: 10))
+                .background(Theme.noteFill, in: RoundedRectangle(cornerRadius: Theme.smallRadius))
             }
         }
     }

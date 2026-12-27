@@ -243,7 +243,7 @@ struct SearchView: View {
                                     .transition(.opacity)
                             }
                         }
-                        .contentShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
+                        .contentShape(RoundedRectangle(cornerRadius: Theme.glassRadius, style: .continuous))
                     }
                     .buttonStyle(PressStyle(scale: 0.985))
                     .allowsHitTesting(status == .ready)
@@ -377,7 +377,7 @@ struct SearchView: View {
                     }
                 }
                 .redacted(reason: .placeholder)
-                .shimmer()
+                .loadingTone()
                 .padding(.horizontal, 18)
                 .padding(.vertical, 4)
                 .glass()

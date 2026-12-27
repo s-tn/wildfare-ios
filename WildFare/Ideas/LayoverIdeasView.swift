@@ -184,7 +184,7 @@ struct LayoverIdeasView: View {
             } label: {
                 Label(store.trace.isEmpty ? "Find ideas" : "Search again", systemImage: "sparkle.magnifyingglass")
             }
-            .buttonStyle(PrimaryButtonStyle(lifted: false))
+            .buttonStyle(PrimaryButtonStyle())
             .listRowInsets(EdgeInsets(top: 8, leading: 8, bottom: 8, trailing: 8))
             .listRowBackground(Color.clear)
         } footer: {

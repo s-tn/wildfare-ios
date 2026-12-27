@@ -667,7 +667,7 @@ private struct FreeDaysForm: View {
                 }
                 Section {
                     Button(saving ? "Saving…" : "Save") { Task { await save() } }
-                        .buttonStyle(PrimaryButtonStyle(lifted: false))
+                        .buttonStyle(PrimaryButtonStyle())
                         .disabled(saving || draft.problem != nil)
                         .listRowBackground(Color.clear)
                         // Clear of the row's own round corners, which would cut the button's.

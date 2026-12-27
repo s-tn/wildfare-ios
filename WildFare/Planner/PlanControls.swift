@@ -135,7 +135,7 @@ struct PlanDay: View {
                     withAnimation(reduceMotion ? nil : Motion.glass.delay(0.12)) { showsMonth = false }
                 }
                 .padding(12)
-                .background(Theme.card, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+                .background(Theme.card, in: RoundedRectangle(cornerRadius: Theme.cardRadius, style: .continuous))
                 .transition(.poof)
             } else {
                 DayRow(chosen: selection, earliest: earliest, latest: latest, inset: 16, isOpen: isOpen) { selection = $0 }

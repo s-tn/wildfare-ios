@@ -56,9 +56,11 @@ enum Theme {
     static let dusk = Color(UIColor(hex: 0xF6A45C))
     static let day = Color(UIColor(hex: 0xCFE6F5))
 
+    // Three corner sizes, and nothing between them: panels and cards, buttons and tiles, small fills.
     static let sheetRadius: CGFloat = 24
-    static let cardRadius: CGFloat = 16
     static let glassRadius: CGFloat = 24
+    static let cardRadius: CGFloat = 16
+    static let smallRadius: CGFloat = 10
 }
 
 extension UIColor {
@@ -100,10 +102,8 @@ extension View {
 
 // MARK: - Buttons
 
-/// The one filled action on a screen: "Find GoWild seats".
+/// The one filled action on a screen: "Find GoWild seats". It sits flat: no glow under it.
 struct PrimaryButtonStyle: ButtonStyle {
-    /// Off inside a list, whose rows would cut the shadow square.
-    var lifted = true
     @Environment(\.isEnabled) private var isEnabled
 
     func makeBody(configuration: Configuration) -> some View {
@@ -111,8 +111,7 @@ struct PrimaryButtonStyle: ButtonStyle {
             .font(.serif(.title3))
             .foregroundStyle(Theme.onInk)
             .frame(maxWidth: .infinity, minHeight: 54)
-            .background(Theme.ink, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-            .shadow(color: Theme.ink.opacity(lifted ? 0.3 : 0), radius: 12, y: 8)
+            .background(Theme.ink, in: RoundedRectangle(cornerRadius: Theme.cardRadius, style: .continuous))
             .opacity(isEnabled ? (configuration.isPressed ? 0.85 : 1) : 0.4)
             .scaleEffect(configuration.isPressed ? 0.95 : 1)
             .animation(configuration.isPressed ? .easeOut(duration: 0.1) : Motion.press, value: configuration.isPressed)
@@ -131,7 +130,7 @@ struct InkButtonStyle: ButtonStyle {
             .minimumScaleFactor(0.6)
             .foregroundStyle(Theme.onInk)
             .frame(maxWidth: .infinity, minHeight: 44)
-            .background(Theme.ink, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+            .background(Theme.ink, in: RoundedRectangle(cornerRadius: Theme.smallRadius, style: .continuous))
             .opacity(isEnabled ? (configuration.isPressed ? 0.85 : 1) : 0.4)
             .scaleEffect(configuration.isPressed ? 0.95 : 1)
             .animation(configuration.isPressed ? .easeOut(duration: 0.1) : Motion.press, value: configuration.isPressed)
@@ -150,7 +149,7 @@ struct OutlineButtonStyle: ButtonStyle {
             .minimumScaleFactor(0.6)
             .foregroundStyle(Theme.ink)
             .frame(maxWidth: .infinity, minHeight: 44)
-            .glass(radius: 12, interactive: true)
+            .glass(radius: Theme.smallRadius, interactive: true)
             .opacity(isEnabled ? (configuration.isPressed ? 0.8 : 1) : 0.4)
             .scaleEffect(configuration.isPressed ? 0.95 : 1)
             .animation(configuration.isPressed ? .easeOut(duration: 0.1) : Motion.press, value: configuration.isPressed)
@@ -255,7 +254,7 @@ struct StampLabel: View {
         .padding(.horizontal, 12)
         .padding(.vertical, 8)
         .frame(maxWidth: .infinity, minHeight: 62, alignment: .leading)
-        .glass(radius: 16, interactive: true)
+        .glass(radius: Theme.cardRadius, interactive: true)
         .contentShape(Rectangle())
     }
 }
@@ -270,7 +269,7 @@ struct NoteChip: View {
             .foregroundStyle(Theme.noteInk)
             .padding(.horizontal, 8)
             .padding(.vertical, 3)
-            .background(Theme.noteFill, in: RoundedRectangle(cornerRadius: 8))
+            .background(Theme.noteFill, in: RoundedRectangle(cornerRadius: Theme.smallRadius))
     }
 }
 
@@ -334,54 +333,14 @@ struct FlowLayout: Layout {
     }
 }
 
-/// A soft swell that passes through a placeholder's own shapes, like a cloud's shadow, to say it is
-/// loading. It only deepens what is already drawn, so nothing crosses the glass between the shapes.
-private struct Shimmer: ViewModifier {
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-
-    private static let rest = 0.5
-
-    /// A strip three times as wide as the placeholder. The swell is in its middle third, so the
-    /// strip starts and ends on an even tone and the loop has no seam.
-    private static let strip = Gradient(stops: (0...16).map { step in
-        let along = Double(step) / 16
-        let swell = (1 - cos(along * 2 * .pi)) / 2
-        return .init(color: .black.opacity(swell), location: (1 + along) / 3)
-    })
-
+/// A placeholder's shapes at a steady, faint tone. The loader beside the count already says
+/// something is coming, so the shapes themselves stay still.
+private struct LoadingTone: ViewModifier {
     func body(content: Content) -> some View {
-        content.mask {
-            if reduceMotion {
-                Color.black.opacity(0.75)
-            } else {
-                GeometryReader { proxy in
-                    ShimmerStrip(gradient: Self.strip, width: proxy.size.width)
-                        // A new width starts the loop afresh; the old one would run off the strip.
-                        .id(proxy.size.width)
-                }
-                // Whatever the strip is doing, the shapes stay visible.
-                .background(Color.black.opacity(Self.rest))
-            }
-        }
-    }
-}
-
-private struct ShimmerStrip: View {
-    let gradient: Gradient
-    let width: CGFloat
-    @State private var swept = false
-
-    var body: some View {
-        LinearGradient(gradient: gradient, startPoint: .leading, endPoint: .trailing)
-            .frame(width: width * 3)
-            .offset(x: swept ? 0 : -2 * width)
-            // Only the strip moves; nothing else picks this animation up.
-            .animation(.easeInOut(duration: 2.4).repeatForever(autoreverses: false), value: swept)
-            .onAppear { swept = true }
-            .onDisappear { swept = false }
+        content.opacity(0.6)
     }
 }
 
 extension View {
-    func shimmer() -> some View { modifier(Shimmer()) }
+    func loadingTone() -> some View { modifier(LoadingTone()) }
 }

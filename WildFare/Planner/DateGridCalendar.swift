@@ -124,7 +124,7 @@ private struct DateGridBackground: View {
     let kind: DateGridFace.Kind
 
     var body: some View {
-        let shape = RoundedRectangle(cornerRadius: 8, style: .continuous)
+        let shape = RoundedRectangle(cornerRadius: Theme.smallRadius, style: .continuous)
         switch kind {
         case .open:
             shape.fill(Theme.sand)
