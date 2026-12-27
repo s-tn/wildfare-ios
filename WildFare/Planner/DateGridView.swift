@@ -170,7 +170,7 @@ struct DateGridView: View {
                 Button("Check again") { attempt += 1 }
             }
         case .stoppedEarly:
-            Label("The flight search is not answering, so the remaining days were skipped.", systemImage: "exclamationmark.triangle")
+            Label("The flight search isn't answering, so the rest of the days were skipped.", systemImage: "exclamationmark.triangle")
                 .foregroundStyle(Theme.warning)
             Button("Try again") { attempt += 1 }
         case .failed(let message):

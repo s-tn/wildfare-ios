@@ -204,7 +204,7 @@ struct GroupEditorView: View {
             ) {
                 Button("Delete group", role: .destructive, action: delete)
             } message: {
-                Text("Saved searches and alerts that used these airports are not changed.")
+                Text("Saved searches and alerts that used these airports aren't changed.")
             }
             .onAppear {
                 if draft.existing == nil && name.isEmpty { nameFocused = true }

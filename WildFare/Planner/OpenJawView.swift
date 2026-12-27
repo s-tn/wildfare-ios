@@ -237,7 +237,7 @@ private struct OpenJawResults: View {
         case .idle, .searching, .finished:
             return run.outbound == nil ? "Searching flights out…" : "Searching flights home…"
         case .failed:
-            return "Search did not complete"
+            return "Search didn't complete"
         }
     }
 
@@ -267,8 +267,6 @@ private struct OpenJawResults: View {
                 query.home.map { OpenJawLeg.Route(origin: origin, destination: $0, flights: 0, open: 0, minPriceCents: nil) }
             }
             : leg.routes
-        let linked = outlook && routes.contains { $0.open == 0 }
-
         return Section {
             ForEach(routes) { route in
                 if outlook && route.open == 0 {
@@ -291,8 +289,6 @@ private struct OpenJawResults: View {
         } footer: {
             if leg.skipped {
                 Text("Not checked: no flight out has seats.")
-            } else if linked {
-                Text("Tap a route for its odds.")
             }
         }
     }
@@ -338,7 +334,7 @@ private struct OpenJawResults: View {
             return "No flights are scheduled from \(SearchQuery.codeLabel(query.home)) to \(SearchQuery.codeLabel(query.outTo)) that day."
         }
         if outbound.open == 0 {
-            return "No flight out has GoWild seats\(party) right now, so the flights home were not checked. \(opens)"
+            return "No flight out has GoWild seats\(party) right now, so the flights home weren't checked. \(opens)"
         }
         guard let inbound = run.inbound else { return "The search finished without results." }
         if inbound.flights == 0 {

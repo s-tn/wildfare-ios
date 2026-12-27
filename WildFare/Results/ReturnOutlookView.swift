@@ -237,7 +237,7 @@ struct ReturnOutlookView: View {
                 Button {
                     toggleAlert(query: query, existing: watch)
                 } label: {
-                    Label(watch == nil ? "Alert me when seats open" : "Alert is on", systemImage: watch == nil ? "bell" : "bell.fill")
+                    Label(watch == nil ? "Alert me when seats open" : "Remove alert", systemImage: watch == nil ? "bell" : "bell.fill")
                 }
                 .disabled(savingAlert)
                 Button {
@@ -246,9 +246,7 @@ struct ReturnOutlookView: View {
                     Label("Alert options", systemImage: "slider.horizontal.3")
                 }
             } footer: {
-                Text(watch == nil
-                     ? "Comes through even in a Focus."
-                     : "Tap to turn it off.")
+                Text("Comes through even in a Focus.")
             }
         }
     }

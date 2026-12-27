@@ -104,7 +104,7 @@ struct TripReportSettingsView: View {
                     }
                 }
             } else {
-                LabeledContent("Called") {
+                LabeledContent("Name") {
                     TextField("Name", text: binding(\.name))
                         .multilineTextAlignment(.trailing)
                         .accessibilityLabel("Report name")
@@ -128,7 +128,7 @@ struct TripReportSettingsView: View {
         Section {
             Toggle("Morning report at \(draft?.timeLabel ?? "")", isOn: binding(\.morningReport))
             if draft?.morningReport == true {
-                LabeledContent("Called") {
+                LabeledContent("Name") {
                     TextField("Name", text: binding(\.name))
                         .multilineTextAlignment(.trailing)
                         .accessibilityLabel("Morning report name")
@@ -136,7 +136,7 @@ struct TripReportSettingsView: View {
             }
             Toggle("Night report at \(draft?.endOfDay.formatted(date: .omitted, time: .shortened) ?? "")", isOn: binding(\.nightReport))
             if draft?.nightReport == true {
-                LabeledContent("Called") {
+                LabeledContent("Name") {
                     TextField("Name", text: binding(\.nightName))
                         .multilineTextAlignment(.trailing)
                         .accessibilityLabel("Night report name")
@@ -223,7 +223,7 @@ struct TripReportSettingsView: View {
                 }
             }
         } header: {
-            Text("What it looks at").capsLabel()
+            Text("Searches").capsLabel()
         } footer: {
             Text(whatFooter)
         }
@@ -323,7 +323,7 @@ struct TripReportSettingsView: View {
         case .notAllowed:
             return "Allow notifications in the Settings app to be told. \(still)"
         case .unavailable(let message):
-            return "iOS did not issue a push token: \(message) \(still)"
+            return "iOS didn't issue a push token: \(message) \(still)"
         case .unknown:
             return "Saving asks to allow notifications."
         }

@@ -115,7 +115,7 @@ final class MeetUpStore {
                     homeUnchecked = line.homeUnchecked ?? false
                     checkedAt = .now
                     phase = .finished
-                case "error": throw APIError.server(line.error?.message ?? "The search could not be completed.")
+                case "error": throw APIError.server(line.error?.message ?? "The search couldn't be completed.")
                 default: break
                 }
             }
@@ -246,7 +246,7 @@ struct MeetUpView: View {
             if !maybe.isEmpty {
                 SkySection("Way home not certain") { rows(maybe) } footer: {
                     Text(store.homeUnchecked
-                         ? "Some flights home could not be checked, and fares leave those out."
+                         ? "Some flights home couldn't be checked, and fares leave those out."
                          : "Seats home aren't out yet, and fares leave those out.")
                         .foregroundStyle(store.homeUnchecked ? Theme.warning : Theme.muted)
                 }

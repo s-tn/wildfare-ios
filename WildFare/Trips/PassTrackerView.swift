@@ -161,7 +161,7 @@ struct PassTrackerView: View {
     }
 
     private func summaryFootnote(_ totals: PassTrackerStore.Totals) -> String {
-        let fare = DiscountDen.shared.isMember ? "the lower of the Discount Den and standard fares" : "the standard fare"
+        let fare = DiscountDen.shared.isMember ? "the lower of the Discount Den and regular fares" : "the regular fare"
         let own = totals.comparedCount - totals.quotedCount
         var note = "Compared with \(fare)."
         if own == 1 {
@@ -187,7 +187,7 @@ struct PassTrackerView: View {
                 SkyEmpty(
                     "No trips logged",
                     systemImage: "airplane.circle",
-                    description: Text("Add one with the plus button.")
+                    description: Text("Trips you log show here, with what the pass saved you.")
                 )
             }
             ForEach(trips) { trip in
@@ -375,7 +375,7 @@ struct PassTripEditor: View {
                     }
                 }
             }
-            .confirmationDialog("Remove this trip from the pass tracker?", isPresented: $confirmingRemoval, titleVisibility: .visible) {
+            .confirmationDialog("Remove this trip from Pass value?", isPresented: $confirmingRemoval, titleVisibility: .visible) {
                 Button("Remove trip", role: .destructive) {
                     tracker.remove(original)
                     dismiss()
@@ -390,8 +390,8 @@ struct PassTripEditor: View {
             if origin.isEmpty || destination.isEmpty { return "Choose both airports." }
             if origin == destination { return "Choose two different airports." }
         }
-        if !paidText.isEmpty, PassMoney.cents(from: paidText) == nil { return "The amount you paid is not a dollar amount." }
-        if !regularText.isEmpty, PassMoney.cents(from: regularText) == nil { return "The regular fare is not a dollar amount." }
+        if !paidText.isEmpty, PassMoney.cents(from: paidText) == nil { return "The amount you paid isn't a dollar amount." }
+        if !regularText.isEmpty, PassMoney.cents(from: regularText) == nil { return "The regular fare isn't a dollar amount." }
         return nil
     }
 
@@ -427,7 +427,7 @@ struct PassTripEditor: View {
         guard original.quotedCents() != nil else {
             return "What everyone would have paid without the pass. Leave it empty if you don't know."
         }
-        let fare = DiscountDen.shared.isMember ? "the lower of the Discount Den and standard fares" : "the standard fare"
+        let fare = DiscountDen.shared.isMember ? "the lower of the Discount Den and regular fares" : "the regular fare"
         return "Quoted: \(fare), for everyone."
     }
 
@@ -500,7 +500,7 @@ struct PassTrackerLogButton: View {
     }
 
     private func label(logged: Bool) -> String {
-        if logged { return "Logged in pass tracker" }
+        if logged { return "Logged in Pass value" }
         if case .oneWay = kind { return "I took this flight" }
         return "I took this trip"
     }

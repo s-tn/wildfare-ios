@@ -346,7 +346,7 @@ struct FreeDaysView: View {
                     .font(.serif(.largeTitle))
                     .foregroundStyle(Theme.ink)
                     .accessibilityAddTraits(.isHeader)
-                Text("Say when you're free, and hear when a trip fits").aside(.body)
+                Text("Days you're free, and trips that fit them").aside(.body)
             }
             .listRowBackground(Color.clear)
             .listRowInsets(EdgeInsets(top: 0, leading: 16, bottom: 0, trailing: 16))
@@ -394,7 +394,7 @@ struct FreeDaysView: View {
             }
 
             if let suggestions {
-                SkySection("Nothing on in your calendar") {
+                SkySection("Nothing in your calendar") {
                     if suggestions.isEmpty { Text("No free stretch of a day and a half in the next five weeks.").aside(.subheadline) }
                     ForEach(suggestions) { item in
                         Button { draft = item } label: {
@@ -451,7 +451,7 @@ struct FreeDaysView: View {
             calendarDenied = true
             calendarFailure = "WildFare may not read your calendar. You can allow it in Settings."
         } catch {
-            calendarFailure = "Your calendar could not be read."
+            calendarFailure = "Your calendar couldn't be read."
         }
     }
 }
@@ -660,7 +660,7 @@ private struct FreeDaysForm: View {
                     Toggle("Only with seats both ways", isOn: $draft.sureOnly)
                     SkyStepper(draft.adults == 1 ? "1 traveler" : "\(draft.adults) travelers", value: $draft.adults, in: 1...9)
                 } footer: {
-                    Text("Off: also good odds of a seat home.")
+                    Text("When off, trips with good odds of a seat home are included too.")
                 }
                 if let failure {
                     Section { Label(failure, systemImage: "exclamationmark.triangle").foregroundStyle(Theme.warning) }

@@ -51,7 +51,7 @@ struct SavedView: View {
                     SkyEmpty(
                         "Nothing saved yet",
                         systemImage: "star",
-                        description: Text("Star a search to keep it here, or tap its bell for alerts.")
+                        description: Text("Searches you star and alerts you set show here.")
                     )
                     .listRowBackground(Color.clear)
                 }

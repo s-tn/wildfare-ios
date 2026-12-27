@@ -509,13 +509,13 @@ struct FlightListView: View {
             if let earlier = earlierNote { return "\(earlier) · checking seats again…" }
             return run.results.isEmpty ? "Checking live availability" : "Still searching live availability…"
         case .finished:
-            return "Checked \(run.finishedAt.map { "at \($0.formatted(date: .omitted, time: .shortened))" } ?? "just now") · pull to refresh"
+            return "Checked \(run.finishedAt.map { "at \($0.formatted(date: .omitted, time: .shortened))" } ?? "just now")"
         case .stopped:
-            if let earlier = earlierNote { return "\(earlier) · pull to search again" }
-            return "Stopped early · pull to search again"
+            if let earlier = earlierNote { return "\(earlier) · pull down to search again" }
+            return "Stopped early · pull down to search again"
         case .failed:
             if let saved = run.earlierFrom { return "Showing what this phone saw \(saved.formatted(.relative(presentation: .named)))" }
-            return "Search did not complete"
+            return "Search didn't complete"
         }
     }
 

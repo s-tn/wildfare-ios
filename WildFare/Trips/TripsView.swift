@@ -67,7 +67,7 @@ enum TripWords {
             let time = flight.departureTime.map { " at \(Fmt.time($0))" } ?? ""
             return ("Home \(Fmt.dayLabel(flight.departureDate) ?? "")\(time)", Theme.muted)
         }
-        if trip.homeSorted { return ("Way home sorted", Theme.muted) }
+        if trip.homeSorted { return ("Have a way home", Theme.muted) }
         guard trip.homeDay != nil else { return ("One way", Theme.muted) }
         if watch?.muted == true { return ("Alerts for the way home are muted", Theme.warning) }
         guard let watch, watch.lastChecked != nil else { return ("Way home not booked", Theme.muted) }
@@ -133,7 +133,7 @@ struct TripView: View {
                     legs("Home", trip.home)
                 } else if trip.homeSorted {
                     Section {
-                        Label("Way home sorted", systemImage: "checkmark.circle")
+                        Label("Have a way home", systemImage: "checkmark.circle")
                         Button("Look for flights home again") { store.setHomeSorted(false, for: id) }
                     }
                 } else if trip.homeDay != nil, !trip.isPast() {
@@ -265,7 +265,7 @@ struct TripView: View {
                             switching = false
                         }
                     } label: {
-                        Label(watch?.muted == true ? "Muted. Alert me about seats home" : "Alert me about seats home", systemImage: watch?.muted == true ? "bell.slash" : "bell")
+                        Label(watch?.muted == true ? "Unmute alerts for seats home" : "Alert me about seats home", systemImage: watch?.muted == true ? "bell.slash" : "bell")
                     }
                     .disabled(switching)
                 }
@@ -395,7 +395,7 @@ struct TripView: View {
                     }
                     Button("Cancel", role: .cancel) {}
                 } message: {
-                    Text("This does not cancel your booking with Frontier.")
+                    Text("This doesn't cancel your booking with Frontier.")
                 }
                 .alert("Still shared", isPresented: Binding(get: { stillShared != nil }, set: { if !$0 { stillShared = nil } }), presenting: stillShared) { fromPassToo in
                     Button("Remove anyway", role: .destructive) { finishRemoving(fromPassToo: fromPassToo) }

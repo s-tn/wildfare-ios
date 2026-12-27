@@ -164,7 +164,7 @@ struct LayoverIdeasView: View {
             ? "about \(travel) each way (a general figure)"
             : "about \(travel) each way"
         let bag = plan.checkedBag == true ? ", with a bag to check" : ""
-        return "Our estimate: \(off) to get off, \(travelNote), back \(buffer) before the \(plan.isStay ? "flight out" : "next flight")\(bag)."
+        return "Estimate: \(off) to get off, \(travelNote), back \(buffer) before the \(plan.isStay ? "flight out" : "next flight")\(bag)."
     }
 
     // MARK: Before a research

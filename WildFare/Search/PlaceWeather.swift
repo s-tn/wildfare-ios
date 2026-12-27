@@ -33,7 +33,7 @@ extension SkyCondition {
     var forecastLabel: String {
         switch self {
         case .clear: return "clear"
-        case .partly: return "some cloud"
+        case .partly: return "partly cloudy"
         case .overcast: return "cloudy"
         case .fog: return "fog"
         case .rain: return "rain"

@@ -103,7 +103,7 @@ enum CalendarExport {
             return Draft(
                 title: numbers.isEmpty ? "Flight \(route)" : "Flight \(route) (\(numbers))",
                 location: location,
-                notes: notes(for: flight, in: kind, timing: "The search did not report a departure time, so this entry only marks the day."),
+                notes: notes(for: flight, in: kind, timing: "The search didn't report a departure time, so this entry only marks the day."),
                 url: url,
                 start: day,
                 end: day,
@@ -129,7 +129,7 @@ enum CalendarExport {
             // The title carries the printed times, because the entry itself cannot place them in a zone.
             title = "Flight \(flight.origin) \(Fmt.time(flight.departureTime)) → \(flight.destination) \(Fmt.time(flight.arrivalTime)) (airport times)"
             let unknown = [flight.origin, flight.destination].filter { timeZone(for: $0) == nil }.joined(separator: " or ")
-            var text = "WildFare has no time zone for \(unknown), so this entry shows the departure time as printed for \(flight.origin) and does not adjust for time zones."
+            var text = "WildFare has no time zone for \(unknown), so this entry shows the departure time as printed for \(flight.origin) and doesn't adjust for time zones."
             if !arrivalIsKnown, flight.arrivalTime != nil {
                 text += " Its end is the departure plus the flight time."
             } else if flight.arrivalTime != nil {
@@ -169,7 +169,7 @@ enum CalendarExport {
             lines.append("Self-transfer at \(connection.connectionAirport) with a \(layover) layover. The two flights are separate tickets.")
         }
         lines.append(timing)
-        lines.append("Found with WildFare. This is not a booking: confirm the flight with Frontier.")
+        lines.append("Found with WildFare. This isn't a booking: confirm the flight with Frontier.")
         return lines.joined(separator: "\n")
     }
 }

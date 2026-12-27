@@ -148,7 +148,7 @@ final class DateGridStore {
                     sawEnd = true
                     phase = line.stoppedEarly == true ? .stoppedEarly : .finished
                 case "error":
-                    throw APIError.server(line.error?.message ?? "The date grid could not be loaded.")
+                    throw APIError.server(line.error?.message ?? "The date grid couldn't be loaded.")
                 default:
                     break
                 }
@@ -228,7 +228,7 @@ struct DateGridFace {
         } else if bookingOpen {
             self.init(kind: .none, main: "None", status: "No GoWild seats right now", mark: mark)
         } else {
-            self.init(kind: .notYet, main: "Not yet", status: "GoWild seats have not opened yet", mark: mark)
+            self.init(kind: .notYet, main: "Not yet", status: "GoWild seats haven't opened yet", mark: mark)
             if let outlook = day?.outlook {
                 percent = outlook.percent
                 status += ", estimated \(outlook.percent)% likely"

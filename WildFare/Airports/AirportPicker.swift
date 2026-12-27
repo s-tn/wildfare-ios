@@ -691,7 +691,7 @@ struct AirportPicker: View {
             Button {
                 draft = .new(codes: group.codes)
             } label: {
-                Label("Make my own from this", systemImage: "plus.square.on.square")
+                Label("Copy to a new group", systemImage: "plus.square.on.square")
             }
         } else {
             Button {

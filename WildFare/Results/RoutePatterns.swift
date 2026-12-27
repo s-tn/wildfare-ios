@@ -133,7 +133,7 @@ struct RoutePatternsView: View {
                 .accessibilityAddTraits(.isHeader)
             Text(patterns.enough && patterns.daysObserved >= 14
                  ? "From \(patterns.daysObserved) days on record"
-                 : "Only \(patterns.daysObserved == 1 ? "1 day" : "\(patterns.daysObserved) days") on record. Your server now checks this route through the day, so this gets better.")
+                 : "Only \(patterns.daysObserved == 1 ? "1 day" : "\(patterns.daysObserved) days") on record. Your server now checks this route through the day.")
                 .aside(.body)
                 .fixedSize(horizontal: false, vertical: true)
         }

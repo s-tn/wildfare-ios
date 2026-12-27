@@ -107,7 +107,7 @@ struct DayPlanLink: View {
     }
 
     private func summary(_ saved: SavedDayPlan?) -> String {
-        guard let saved else { return "A few good stops between landing and heading back" }
+        guard let saved else { return "Stops between landing and heading home" }
         // The next one still to come, once the trip is under way.
         if let zone = CalendarExport.timeZone(for: trip.destination) {
             let wall = Date.now.addingTimeInterval(Double(zone.secondsFromGMT()))
