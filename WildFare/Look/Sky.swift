@@ -202,7 +202,7 @@ extension View {
 
 // MARK: - Loader
 
-/// Three dots rising and falling in turn, in place of the system spinner.
+/// Three dots brightening in turn, in place of the system spinner. They fade; they don't bounce.
 struct SkyLoader: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var up = false
@@ -213,9 +213,8 @@ struct SkyLoader: View {
                 Circle()
                     .fill(Theme.ink)
                     .frame(width: 5, height: 5)
-                    .opacity(up ? 1 : 0.3)
-                    .offset(y: up && !reduceMotion ? -3 : 2)
-                    .animation(.easeInOut(duration: 0.5).repeatForever(autoreverses: true).delay(Double(index) * 0.16), value: up)
+                    .opacity(reduceMotion ? 0.6 : (up ? 1 : 0.3))
+                    .animation(.easeInOut(duration: 0.6).repeatForever(autoreverses: true).delay(Double(index) * 0.2), value: up)
             }
         }
         .frame(width: 26, height: 20)
@@ -679,7 +678,7 @@ private struct TimePad: View {
                 .minimumScaleFactor(0.5)
                 .foregroundStyle(on ? Theme.onInk : Theme.ink)
                 .frame(maxWidth: .infinity, minHeight: 36)
-                .background(on ? Theme.ink : Theme.ink.opacity(0.06), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                .background(on ? Theme.ink : Theme.ink.opacity(0.06), in: RoundedRectangle(cornerRadius: Theme.smallRadius, style: .continuous))
                 .contentShape(Rectangle())
         }
         .buttonStyle(PressStyle(scale: 0.9))

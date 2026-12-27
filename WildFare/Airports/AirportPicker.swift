@@ -675,7 +675,7 @@ struct AirportPicker: View {
             .padding(.vertical, 8)
             .background(
                 selected ? Theme.accent.opacity(0.18) : Color(.tertiarySystemFill),
-                in: RoundedRectangle(cornerRadius: 12, style: .continuous)
+                in: RoundedRectangle(cornerRadius: Theme.smallRadius, style: .continuous)
             )
         }
         .buttonStyle(.borderless)

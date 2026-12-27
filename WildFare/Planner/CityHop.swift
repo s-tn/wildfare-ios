@@ -320,7 +320,7 @@ struct CityHopView: View {
         if store.phase != .loading {
             Section {
                 Button(store.asked == nil ? "Find loops" : "Search again") { store.start(request) }
-                    .buttonStyle(PrimaryButtonStyle(lifted: false))
+                    .buttonStyle(PrimaryButtonStyle())
                     .listRowBackground(Color.clear)
                     // Clear of the row's own round corners, which would cut the button's.
                     .listRowInsets(EdgeInsets(top: 8, leading: 8, bottom: 8, trailing: 8))

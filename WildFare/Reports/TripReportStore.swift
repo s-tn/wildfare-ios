@@ -180,6 +180,8 @@ private struct TripReportNotifications: ViewModifier {
             NavigationStack {
                 TripReportDetailView(reportId: request.reportId) { link.request = nil }
             }
+            // Hangs off the tab bar, which wears the ink; inside, the system tint as on every screen.
+            .tint(Theme.tint)
         }
     }
 }

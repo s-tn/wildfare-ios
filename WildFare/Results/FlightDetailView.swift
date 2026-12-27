@@ -311,7 +311,7 @@ struct FlightDetailView: View {
     private func bookingLink(_ label: String, outbound: Itinerary, inbound: Itinerary? = nil) -> some View {
         if let url = Booking.url(outbound: outbound, inbound: inbound, adults: query.adults) {
             Link(label, destination: url)
-                .buttonStyle(PrimaryButtonStyle(lifted: false))
+                .buttonStyle(PrimaryButtonStyle())
                 .asksIfBooked(result.kind, adults: query.adults)
                 .detailRow()
         }

@@ -221,7 +221,7 @@ struct ShareCardView: View {
         .padding(.horizontal, 12)
         .padding(.vertical, 8)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(ShareCardView.wash, in: RoundedRectangle(cornerRadius: 8))
+        .background(ShareCardView.wash, in: RoundedRectangle(cornerRadius: Theme.smallRadius))
     }
 
     private var total: some View {

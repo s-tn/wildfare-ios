@@ -14,7 +14,6 @@ extension View {
         } else {
             background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: radius, style: .continuous))
                 .overlay(GlassRim(radius: radius))
-                .shadow(color: Color(UIColor(hex: 0x0A2864)).opacity(0.22), radius: 14, y: 10)
         }
     }
 
@@ -26,7 +25,6 @@ extension View {
         } else {
             background(.regularMaterial, in: RoundedRectangle(cornerRadius: radius, style: .continuous))
                 .overlay(GlassRim(radius: radius))
-                .shadow(color: Color(UIColor(hex: 0x0A2864)).opacity(0.3), radius: 24, y: 14)
         }
     }
 

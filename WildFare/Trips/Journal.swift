@@ -184,7 +184,7 @@ private struct JournalCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            if let photo = entry.photo { JournalPhoto(name: photo).frame(height: 210).clipShape(RoundedRectangle(cornerRadius: 6)) }
+            if let photo = entry.photo { JournalPhoto(name: photo).frame(height: 210).clipShape(RoundedRectangle(cornerRadius: Theme.smallRadius)) }
             if !entry.line.isEmpty {
                 Text(verbatim: entry.line).font(.serif(.body)).italic().foregroundStyle(Theme.ink).multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
             }
@@ -280,7 +280,7 @@ struct JournalEditor: View {
                 }
                 Section {
                     Button("Save") { save() }
-                        .buttonStyle(PrimaryButtonStyle(lifted: false))
+                        .buttonStyle(PrimaryButtonStyle())
                         .disabled(loading || (isNew && isEmpty))
                         .listRowBackground(Color.clear)
                         .listRowInsets(EdgeInsets(top: 8, leading: 8, bottom: 8, trailing: 8))
@@ -341,7 +341,7 @@ struct JournalList: View {
 
     private func row(_ trip: JournalTrip) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            if let photo = trip.entry?.photo { JournalPhoto(name: photo).frame(height: 200).clipShape(RoundedRectangle(cornerRadius: 6)) }
+            if let photo = trip.entry?.photo { JournalPhoto(name: photo).frame(height: 200).clipShape(RoundedRectangle(cornerRadius: Theme.smallRadius)) }
             HStack(alignment: .firstTextBaseline) {
                 Text(Airports.city(trip.place)).font(.serif(.title2)).foregroundStyle(Theme.ink)
                 Spacer(minLength: 8)
@@ -377,12 +377,12 @@ struct RecapView: View {
             ScrollView {
                 VStack(spacing: 18) {
                     if let picture {
-                        picture.preview.resizable().scaledToFit().clipShape(RoundedRectangle(cornerRadius: 10))
+                        picture.preview.resizable().scaledToFit().clipShape(RoundedRectangle(cornerRadius: Theme.smallRadius))
                             .shadow(color: .black.opacity(0.12), radius: 14, y: 6)
                             .accessibilityLabel(journey.headline)
                         if !photos.isEmpty { Toggle("With photos", isOn: $withPhotos).foregroundStyle(Theme.ink) }
                         ShareLink(item: picture, preview: SharePreview(journey.headline, image: picture.preview)) { Text("Share") }
-                            .buttonStyle(PrimaryButtonStyle(lifted: false))
+                            .buttonStyle(PrimaryButtonStyle())
                     } else if failed {
                         Text("The picture couldn't be made.").foregroundStyle(Theme.warning)
                     } else {

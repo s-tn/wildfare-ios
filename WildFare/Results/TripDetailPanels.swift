@@ -23,7 +23,7 @@ struct DetailPanel<Content: View>: View {
         }
         .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .glass(radius: 24)
+        .glass(radius: Theme.glassRadius)
         .detailRow()
     }
 }
@@ -480,9 +480,9 @@ private struct SkyRibbon: View {
                         .fixedSize()
                         .position(x: min(max(x(name.at), 18), width - 18), y: 7)
                 }
-                RoundedRectangle(cornerRadius: 11, style: .continuous)
+                RoundedRectangle(cornerRadius: Theme.smallRadius, style: .continuous)
                     .fill(LinearGradient(stops: sky(window), startPoint: .leading, endPoint: .trailing))
-                    .overlay(RoundedRectangle(cornerRadius: 11, style: .continuous).strokeBorder(.white.opacity(0.35), lineWidth: 1))
+                    .overlay(RoundedRectangle(cornerRadius: Theme.smallRadius, style: .continuous).strokeBorder(.white.opacity(0.35), lineWidth: 1))
                     .frame(width: width, height: 28)
                     .position(x: width / 2, y: 34)
                 ForEach(Array(clock.pieces.enumerated()), id: \.offset) { _, piece in
@@ -655,7 +655,7 @@ struct TileLabelStyle: LabelStyle {
         }
         .padding(.horizontal, 6)
         .frame(maxWidth: .infinity, minHeight: 64)
-        .glass(radius: 16)
+        .glass(radius: Theme.cardRadius)
         .contentShape(Rectangle())
     }
 }

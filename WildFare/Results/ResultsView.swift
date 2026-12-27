@@ -814,7 +814,7 @@ struct SkeletonTicket: View {
         }
         .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .shimmer()
+        .loadingTone()
         .glass(radius: FlightCard.radius)
     }
 

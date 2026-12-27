@@ -546,7 +546,7 @@ private struct MapContent: View {
     private var homeMarker: some View {
         ZStack {
             if !reduceMotion, animated {
-                PulseRings(count: loading ? 3 : 1, reach: loading ? 9 : 3.2)
+                PulseRings(count: loading ? 3 : 1, reach: loading ? 9 : 3.2, repeats: loading)
             }
             Circle()
                 .fill(Theme.ink)
@@ -602,19 +602,27 @@ private struct MapContent: View {
     }
 }
 
-/// Rings spreading out from the home airport.
+/// Rings spreading out from the home airport. They keep coming only while a search runs;
+/// otherwise one ring spreads once, to say where home is, and the map goes still.
 struct PulseRings: View {
     let count: Int
     let reach: CGFloat
+    var repeats = false
 
     // A different number of rings is a different animation, started afresh.
-    var body: some View { Rings(count: count, reach: reach).id(count) }
+    var body: some View { Rings(count: count, reach: reach, repeats: repeats).id("\(count)-\(repeats)") }
 }
 
 private struct Rings: View {
     let count: Int
     let reach: CGFloat
+    let repeats: Bool
     @State private var spread = false
+
+    private var spreading: Animation {
+        let once = Animation.easeOut(duration: 2.4)
+        return repeats ? once.repeatForever(autoreverses: false) : once
+    }
 
     var body: some View {
         ZStack {
@@ -624,10 +632,7 @@ private struct Rings: View {
                     .frame(width: 10, height: 10)
                     .scaleEffect(spread ? reach : 1)
                     .opacity(spread ? 0 : 0.7)
-                    .animation(
-                        .easeOut(duration: 2.4).repeatForever(autoreverses: false).delay(Double(ring) * 0.8),
-                        value: spread
-                    )
+                    .animation(spreading.delay(Double(ring) * 0.8), value: spread)
             }
         }
         .onAppear { spread = true }

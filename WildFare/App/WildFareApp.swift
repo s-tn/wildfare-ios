@@ -33,10 +33,10 @@ struct WildFareApp: App {
                     Screen<SearchView>()
                 }
                 Tab("Reports", systemImage: "newspaper", value: AppTab.reports) {
-                    NavigationStack { Screen<TripReportView>() }
+                    NavigationStack { Screen<TripReportView>() }.tint(Theme.tint)
                 }
                 Tab("Ask", systemImage: "bubble.left.and.text.bubble.right", value: AppTab.ask) {
-                    NavigationStack { Screen<PlannerChatView>() }
+                    NavigationStack { Screen<PlannerChatView>() }.tint(Theme.tint)
                 }
                 Tab("Saved", systemImage: "star", value: AppTab.saved) {
                     Screen<SavedView>()
@@ -49,7 +49,8 @@ struct WildFareApp: App {
             // A new accent recolours what uses it, and leaves every screen where it was.
             .environment(\.accentName, accent)
             .toggleStyle(SkyToggleStyle())
-            .tint(Theme.tint)
+            // The tab bar wears the ink, day and night; the screens inside keep the system tint.
+            .tint(Theme.accent)
             .tripReportNotifications()
             .environment(saved)
             .task(id: "\(homeAirport) \(skyFollowsWeather) \(scenePhase == .active)") {
@@ -115,7 +116,8 @@ struct WildFareApp: App {
 /// there directly would be made anew each time, with its stores, and then redrawn out of sight.
 /// This has nothing in it that could change, so SwiftUI leaves it alone.
 private struct Screen<Content: View & TabScreen>: View {
-    var body: some View { Content() }
+    // Switches and filled buttons put white on the tint, so at night it has to stay blue.
+    var body: some View { Content().tint(Theme.tint) }
 }
 
 @MainActor

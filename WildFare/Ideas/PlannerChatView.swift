@@ -151,7 +151,7 @@ struct PlannerChatView: View {
                                 .multilineTextAlignment(.leading)
                                 .frame(maxWidth: .infinity, alignment: .leading)
                                 .padding(14)
-                                .glass(radius: 16)
+                                .glass(radius: Theme.cardRadius)
                         }
                         .buttonStyle(.press)
                         .disabled(store.availability == .checking || store.availability == .unknown)
@@ -216,7 +216,7 @@ struct PlannerChatView: View {
         .padding(.trailing, 8)
         .padding(.top, store.blockedReason == nil ? 4 : 12)
         .padding(.bottom, 10)
-        .frostedGlass(radius: 22)
+        .frostedGlass(radius: Theme.glassRadius)
         .padding(.horizontal, 12)
         .padding(.vertical, 8)
     }
@@ -256,7 +256,7 @@ private struct PlannerMessageView: View {
                     .padding(.horizontal, 14)
                     .padding(.vertical, 9)
                     .foregroundStyle(Theme.onInk)
-                    .background(Theme.ink, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                    .background(Theme.ink, in: RoundedRectangle(cornerRadius: Theme.cardRadius, style: .continuous))
                     .textSelection(.enabled)
             }
             .accessibilityElement(children: .combine)

@@ -172,7 +172,7 @@ struct TripReportSettingsView: View {
                     Text(calendar.veryShortWeekdaySymbols[day])
                         .font(.subheadline.weight(.regular))
                         .frame(maxWidth: .infinity, minHeight: 36)
-                        .background(on ? Theme.accentFill : Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 8))
+                        .background(on ? Theme.accentFill : Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: Theme.smallRadius))
                         .foregroundStyle(on ? Color.white : Color.primary)
                 }
                 .buttonStyle(.press)

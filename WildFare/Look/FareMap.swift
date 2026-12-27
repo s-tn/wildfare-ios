@@ -265,7 +265,7 @@ struct HomeMapPreview: View {
     private func marker(_ code: String, pulses: Bool, named: Bool) -> some View {
         ZStack {
             if pulses, !reduceMotion, animated {
-                PulseRings(count: loading ? 3 : 1, reach: loading ? 9 : 3.2)
+                PulseRings(count: loading ? 3 : 1, reach: loading ? 9 : 3.2, repeats: loading)
             }
             Circle().fill(Theme.ink).frame(width: pulses ? 10 : 7, height: pulses ? 10 : 7)
             Text(code)
