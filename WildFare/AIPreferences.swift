@@ -107,6 +107,7 @@ struct AIPreferencesView: View {
                 } else {
                     Button("Save") { Task { await save() } }
                         .disabled(saved == nil || saved == draft || draft.isTooLong)
+                        .tint(Theme.accent)
                 }
             }
         }

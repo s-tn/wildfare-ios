@@ -394,7 +394,7 @@ struct RecapView: View {
             .skyBackground()
             .navigationTitle(journey.year.map { "Your \(String($0))" } ?? "So far")
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() }.tint(Theme.accent) } }
         }
         .task(id: "\(withPhotos) \(scheme == .dark)") {
             var images: [UIImage] = []

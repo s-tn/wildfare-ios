@@ -360,6 +360,7 @@ struct PassTripEditor: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Save") { save() }
                         .disabled(problem != nil)
+                        .tint(Theme.accent)
                 }
             }
             .sheet(item: $picking) { side in

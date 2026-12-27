@@ -70,6 +70,7 @@ struct TripReportSettingsView: View {
                 } else {
                     Button("Save") { Task { await save() } }
                         .disabled(!canSave)
+                        .tint(Theme.accent)
                 }
             }
         }

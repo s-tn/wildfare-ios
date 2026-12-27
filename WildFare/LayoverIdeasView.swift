@@ -563,7 +563,7 @@ struct ResearchSheet<Content: View>: View {
             content
                 .toolbar {
                     ToolbarItem(placement: .confirmationAction) {
-                        Button("Done") { dismiss() }
+                        Button("Done") { dismiss() }.tint(Theme.accent)
                     }
                 }
         }

@@ -180,6 +180,7 @@ struct AlertOptionsView: View {
                     } else {
                         Button(existing == nil ? "Add" : "Save") { save() }
                             .disabled(chosen.isEmpty)
+                            .tint(Theme.accent)
                     }
                 }
             }

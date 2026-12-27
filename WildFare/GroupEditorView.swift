@@ -194,6 +194,7 @@ struct GroupEditorView: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Save", action: save)
                         .disabled(!canSave)
+                        .tint(Theme.accent)
                 }
             }
             .confirmationDialog(

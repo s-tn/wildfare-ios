@@ -372,7 +372,7 @@ struct TripReportDetailView: View {
         .toolbar {
             if let onDone {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Done", action: onDone)
+                    Button("Done", action: onDone).tint(Theme.accent)
                 }
             }
         }
@@ -871,7 +871,7 @@ private struct TripReportSearchSheet: View {
                 .flightDestinations()
                 .toolbar {
                     ToolbarItem(placement: .confirmationAction) {
-                        Button("Done") { dismiss() }
+                        Button("Done") { dismiss() }.tint(Theme.accent)
                     }
                 }
         }
