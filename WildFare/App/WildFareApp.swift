@@ -24,9 +24,6 @@ struct WildFareApp: App {
         NextTripBridge.shared.start()
         // Teaches Siri the airport names used in the "Check GoWild from …" phrases.
         ShortcutAppShortcuts.updateAppShortcutParameters()
-        #if SMOOTHNESS
-        SmoothnessRun.shared.start()
-        #endif
     }
 
     var body: some Scene {

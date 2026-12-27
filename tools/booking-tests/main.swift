@@ -1,6 +1,6 @@
 // Checks how booking confirmations are read. The texts are made up, in the ways airlines
 // commonly lay them out. From the project folder:
-//   swiftc WildFare/BookingEmail.swift tools/booking-tests/main.swift -o /tmp/booking-tests && /tmp/booking-tests
+//   swiftc WildFare/Trips/BookingEmail.swift tools/booking-tests/main.swift -o /tmp/booking-tests && /tmp/booking-tests
 // It should also pass with TZ=UTC and TZ=Pacific/Auckland.
 import Foundation
 

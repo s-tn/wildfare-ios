@@ -100,19 +100,17 @@ WildFareShare/        Share extension for booking emails
 WildFareWatch/        Watch app
 WatchShared/          Code shared by the phone and the Watch
 WildFareWatchWidget/  Watch complications
-tools/                Tests, the icon renderer and a scrolling check
-design/               Look mockups (open in a browser)
+tools/                Tests and the icon renderer
+design/               The look, as a mockup (open in a browser)
 docs/screenshots/     The pictures above
 ```
 
 ## Tests
 
 ```sh
-swiftc WildFare/BookingEmail.swift tools/booking-tests/main.swift -o /tmp/booking-tests && /tmp/booking-tests
+swiftc WildFare/Trips/BookingEmail.swift tools/booking-tests/main.swift -o /tmp/booking-tests && /tmp/booking-tests
 swiftc WatchShared/WatchSnapshot.swift tools/watch-tests/main.swift -o /tmp/watch-tests && /tmp/watch-tests
 ```
-
-`tools/smoothness.sh <device id>` installs a build that scrolls by itself on a real iPhone and prints how smooth it was. Install the normal app again afterwards.
 
 ## Known limitations
 

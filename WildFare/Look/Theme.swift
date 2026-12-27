@@ -88,6 +88,8 @@ extension View {
         scrollContentBackground(.hidden)
             // The system's grey is too faint on the sky for headings and notes.
             .foregroundStyle(Theme.ink, Theme.muted)
+            // Pickers and links in rows wear the ink, as in the day look, not the night's blue tint.
+            .tint(Theme.accent)
             .modifier(SkyScrollEdge())
             .skyBackground()
             // When this screen is a sheet, the sheet is sky and glass too, not a system card.
