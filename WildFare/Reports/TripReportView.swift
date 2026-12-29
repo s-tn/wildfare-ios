@@ -42,8 +42,7 @@ struct TripReportView: View {
                     VStack(alignment: .leading, spacing: 10) {
                         Label(message, systemImage: "exclamationmark.triangle")
                             .foregroundStyle(Theme.warning)
-                        Button("Try again") { attempt += 1 }
-                            .buttonStyle(InkButtonStyle())
+                        FailureButtons(message: message) { attempt += 1 }
                     }
                     .reportCard()
                 case .loaded:
@@ -142,6 +141,7 @@ struct TripReportView: View {
                 Label(failure, systemImage: "exclamationmark.triangle")
                     .font(.footnote)
                     .foregroundStyle(Theme.warning)
+                SettingsFix(failure, small: true)
             }
 
             FlowLayout(spacing: 8, lineSpacing: 0) {
@@ -353,8 +353,7 @@ struct TripReportDetailView: View {
                 VStack(alignment: .leading, spacing: 10) {
                     Label(message, systemImage: "exclamationmark.triangle")
                         .foregroundStyle(Theme.warning)
-                    Button("Try again") { attempt += 1 }
-                        .buttonStyle(InkButtonStyle())
+                    FailureButtons(message: message) { attempt += 1 }
                 }
                 .reportCard()
                 .padding(16)
