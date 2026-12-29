@@ -9,7 +9,6 @@ enum AirportField: Identifiable {
 
 struct SearchView: View {
     @Environment(SavedStore.self) private var saved
-    @Environment(AlertsStore.self) private var alerts
     @Environment(\.scenePhase) private var scenePhase
     @AppStorage(AppConfig.homeAirportKey) private var homeAirport = AppConfig.defaultHomeAirport
     @AppStorage(HomeFaresStore.enabledKey) private var showsLiveFares = true
@@ -21,7 +20,6 @@ struct SearchView: View {
     @State private var picking: AirportField?
     @State private var showingDetails = false
     @State private var homeFares = HomeFaresStore()
-    @State private var reports = TripReportStore()
     /// True once the map has scrolled away, so nothing keeps moving there.
     @State private var pastMap = false
     @State private var scrolled = false
@@ -71,11 +69,10 @@ struct SearchView: View {
                 SkyTopFade()
                     .opacity(scrolled && !mapOpen ? 1 : 0)
             }
-            .refreshable {
-                async let loaded: Void = reports.load(deviceId: alerts.deviceId)
-                if showsLiveFares { await homeFares.reload(route, home: homeAirport, day: mapDay) }
-                await loaded
-            }
+            // Only the live fares can be pulled for; with them off there is nothing to refresh.
+            .modifier(PullToReload(enabled: showsLiveFares) {
+                await homeFares.reload(route, home: homeAirport, day: mapDay)
+            })
             .overlay { fullMap }
             .toolbar(.hidden, for: .navigationBar)
             .toolbar(mapOpen && path.isEmpty ? .hidden : .visible, for: .tabBar)
@@ -113,11 +110,6 @@ struct SearchView: View {
                 homeFares.refresh(route, home: homeAirport, day: day, force: false)
                 // From home the other day follows, so the toggle has nothing to wait for.
                 if route == everywhere, day <= 1 { homeFares.refresh(route, home: homeAirport, day: 1 - day, force: false) }
-            }
-            // Updates arrive through the day, so coming back to the app looks for a newer one.
-            .task(id: scenePhase == .active) {
-                guard scenePhase == .active else { return }
-                await reports.load(deviceId: alerts.deviceId)
             }
         }
     }
@@ -371,7 +363,7 @@ struct SearchView: View {
             .padding(.top, 6)
             if status == .loading {
                 VStack(spacing: 0) {
-                    ForEach(0..<3, id: \.self) { index in
+                    ForEach(0..<SearchView.placesShown, id: \.self) { index in
                         if index > 0 { Divider().overlay(Theme.line) }
                         FareRow(fare: HomeFare(code: "DEN", priceCents: 1900, departureTime: nil, flights: 2))
                     }
@@ -434,13 +426,13 @@ struct SearchView: View {
         return "\(day) \(route.origins) \(route.destinations) \(homeFares.status(route, day: day)) \(fares)"
     }
 
-    private static let placesShown = 4
-    private static let reportFreshFor: TimeInterval = 30 * 3600
+    private static let placesShown = 3
 
     // MARK: Sheet
 
     /// The whole home screen, written on the sky: the search as a sentence, the map, then
-    /// the places open today, the latest report and the planning tools on cards.
+    /// the places open today, recent searches and the planning tools on cards. Reports
+    /// have their own tab.
     private var page: some View {
         VStack(alignment: .leading, spacing: 0) {
             HStack {
@@ -497,7 +489,8 @@ struct SearchView: View {
             Group { openPlaces }
                 .riseIn(3)
                 .animation(reduceMotion ? nil : Motion.glass, value: placesKey)
-            latestReport
+            // The searches people come back to sit above the tools they open now and then.
+            Group { recentSearches }
                 .riseIn(4)
 
             Text("Plan").capsLabel()
@@ -505,9 +498,6 @@ struct SearchView: View {
                 .padding(.bottom, 10)
             planTiles
                 .buttonStyle(.press)
-                .riseIn(4)
-
-            Group { recentSearches }
                 .riseIn(5)
         }
         .padding(.horizontal, 20)
@@ -697,63 +687,13 @@ struct SearchView: View {
         DestinationIdeasEntryRow(adults: query.adults, tile: true)
     }
 
-    // MARK: Latest report
-
-    @ViewBuilder
-    private var latestReport: some View {
-        // Older ones stay on the Reports tab: "today" in a headline is only true for a day or so.
-        if let report = reports.latest, let made = report.created, made.timeIntervalSinceNow > -SearchView.reportFreshFor {
-            NavigationLink {
-                TripReportDetailView(reportId: report.id, preloaded: report)
-            } label: {
-                HStack(alignment: .center, spacing: 14) {
-                    VStack(alignment: .leading, spacing: 3) {
-                        Text(reportCaps(report)).capsLabel(Theme.ember)
-                        Text(report.headline)
-                            .font(.serif(.title3))
-                            .foregroundStyle(Theme.ink)
-                            .lineLimit(2)
-                            .multilineTextAlignment(.leading)
-                        Text(reportLine(report))
-                            .aside()
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    if let cheapest = report.picks.compactMap(\.priceCents).min() {
-                        Text("$\((cheapest + 50) / 100)")
-                            .font(.figure(.title))
-                            .monospacedDigit()
-                            .foregroundStyle(Theme.ember)
-                    }
-                }
-                .padding(18)
-                .skyCard(radius: Theme.glassRadius)
-                .contentShape(Rectangle())
-            }
-            .buttonStyle(.press)
-            .padding(.top, 18)
-        }
-    }
-
-    private func reportCaps(_ report: TripReport) -> String {
-        let name = report.isUpdate ? "What changed" : "Latest report"
-        guard let made = report.created else { return name }
-        let when = Calendar.current.isDateInToday(made) ? made.formatted(date: .omitted, time: .shortened) : Fmt.deviceDayLabel.string(from: made)
-        return "\(name) · \(when)"
-    }
-
-    private func reportLine(_ report: TripReport) -> String {
-        if let line = report.changes?.counts.line, !line.isEmpty { return line }
-        let places = report.stats.destinations
-        return "\(report.picks.count) flight\(report.picks.count == 1 ? "" : "s") · \(places) place\(places == 1 ? "" : "s") open"
-    }
-
     // MARK: Recent
 
     @ViewBuilder
     private var recentSearches: some View {
         if !saved.recents.isEmpty {
             Text("Recent").capsLabel()
-                .padding(.top, 20)
+                .padding(.top, 24)
                 .padding(.bottom, 10)
             VStack(spacing: 8) {
                 ForEach(saved.recentRoutes.prefix(3).map { $0.refreshed() }, id: \.self) { fresh in
@@ -1034,5 +974,19 @@ private struct SeatRow: View {
         let stops = seat.stops == 0 ? "Nonstop" : seat.stops == 1 ? "1 stop" : "\(seat.stops) stops"
         let route = namesRoute ? "\(seat.origin) → \(seat.destination)" : nil
         return [route, seat.fareLabel.map { "No GoWild, \($0)" }, stops, Fmt.duration(seat.minutes)].compactMap { $0 }.joined(separator: " · ")
+    }
+}
+
+/// Pull to refresh where there is something to reload, and no spinner where there is not.
+private struct PullToReload: ViewModifier {
+    let enabled: Bool
+    let action: @Sendable () async -> Void
+
+    func body(content: Content) -> some View {
+        if enabled {
+            content.refreshable { await action() }
+        } else {
+            content
+        }
     }
 }
