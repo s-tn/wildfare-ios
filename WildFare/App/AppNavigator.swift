@@ -1,7 +1,7 @@
 import Observation
 
 enum AppTab: Hashable {
-    case explore, reports, ask, saved, settings
+    case explore, reports, ask, saved
 }
 
 /// Which tab is in front, and what one screen hands to another tab.
@@ -10,7 +10,13 @@ enum AppTab: Hashable {
 final class AppNavigator {
     static let shared = AppNavigator()
 
-    var tab = AppTab.explore
+    /// Every route to a screen sets the tab, so setting it also closes Settings, which
+    /// would otherwise sit on top of where the app was sent.
+    var tab = AppTab.explore {
+        didSet { settingsOpen = false }
+    }
+    /// Settings, shown as a sheet over whichever tab is in front.
+    var settingsOpen = false
     /// A question waiting for the Ask tab, which puts it in the message box to edit and send.
     private(set) var question: String?
     /// Bumped when an alert's notification is tapped, so the Saved tab goes back to its list.
@@ -35,6 +41,10 @@ final class AppNavigator {
 
     private init() {}
 
+    func openSettings() {
+        settingsOpen = true
+    }
+
     func ask(_ question: String) {
         self.question = question
         tab = .ask
@@ -46,7 +56,7 @@ final class AppNavigator {
     }
 
     func openReports() {
-        TripReportLink.shared.request = nil
+        TripReportLink.shared.clear()
         tab = .reports
     }
 
@@ -58,13 +68,13 @@ final class AppNavigator {
     func open(trip: BookedTrip.ID) { request(trip, getHome: false) }
 
     private func request(_ trip: BookedTrip.ID, getHome: Bool) {
-        TripReportLink.shared.request = nil
+        TripReportLink.shared.clear()
         tripRequest = TripRequest(id: trip, getHome: getHome)
         tab = .saved
     }
 
     func openFreeDays(_ id: String) {
-        TripReportLink.shared.request = nil
+        TripReportLink.shared.clear()
         freeDaysRequest = id
         // The page may be open already, with what it knew before.
         Task { await FreeDaysStore.shared.load() }
@@ -72,7 +82,7 @@ final class AppNavigator {
     }
 
     func openWish(_ id: String) {
-        TripReportLink.shared.request = nil
+        TripReportLink.shared.clear()
         wishRequest = id
         Task { await WishStore.shared.load() }
         tab = .saved
@@ -86,7 +96,7 @@ final class AppNavigator {
     /// Picks up a confirmation left by the share sheet, if there is one.
     func openSharedBooking() {
         guard let text = SharedBooking.take() else { return }
-        TripReportLink.shared.request = nil
+        TripReportLink.shared.clear()
         sharedBooking = text
         tab = .saved
     }
@@ -108,7 +118,7 @@ final class AppNavigator {
 
     func openAlerts() {
         // An open report would hide the list.
-        TripReportLink.shared.request = nil
+        TripReportLink.shared.clear()
         alertOpens += 1
         tab = .saved
     }

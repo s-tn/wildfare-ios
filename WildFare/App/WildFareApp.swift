@@ -29,28 +29,37 @@ struct WildFareApp: App {
     var body: some Scene {
         WindowGroup {
             TabView(selection: $navigator.tab) {
-                Tab("Explore", systemImage: "map", value: AppTab.explore) {
+                Tab(value: AppTab.explore) {
                     Screen<SearchView>()
+                } label: {
+                    TabLabel(title: "Explore", symbol: "map")
                 }
-                Tab("Reports", systemImage: "newspaper", value: AppTab.reports) {
+                Tab(value: AppTab.reports) {
                     NavigationStack { Screen<TripReportView>() }.tint(Theme.tint)
+                } label: {
+                    TabLabel(title: "Reports", symbol: "newspaper")
                 }
-                Tab("Ask", systemImage: "bubble.left.and.text.bubble.right", value: AppTab.ask) {
+                Tab(value: AppTab.ask) {
                     NavigationStack { Screen<PlannerChatView>() }.tint(Theme.tint)
+                } label: {
+                    TabLabel(title: "Ask", symbol: "bubble.left.and.text.bubble.right")
                 }
-                Tab("Saved", systemImage: "star", value: AppTab.saved) {
+                Tab(value: AppTab.saved) {
                     Screen<SavedView>()
+                } label: {
+                    TabLabel(title: "Saved", symbol: "star")
                 }
                 .badge(alerts.unreadCount)
-                Tab("Settings", systemImage: "gearshape", value: AppTab.settings) {
-                    Screen<SettingsView>()
-                }
             }
             // A new accent recolours what uses it, and leaves every screen where it was.
             .environment(\.accentName, accent)
             .toggleStyle(SkyToggleStyle())
             // The tab bar wears the ink, day and night; the screens inside keep the system tint.
             .tint(Theme.accent)
+            .sheet(isPresented: $navigator.settingsOpen, onDismiss: TripReportLink.shared.releaseHeld) {
+                SettingsView()
+                    .tint(Theme.tint)
+            }
             .tripReportNotifications()
             .environment(saved)
             .task(id: "\(homeAirport) \(skyFollowsWeather) \(scenePhase == .active)") {
@@ -112,6 +121,18 @@ struct WildFareApp: App {
     }
 }
 
+/// A tab's name and its symbol in outline. The tab bar fills symbols by itself, which
+/// makes a row of heavy shapes; the outline keeps them as light as the type.
+private struct TabLabel: View {
+    let title: String
+    let symbol: String
+
+    var body: some View {
+        Label(title, systemImage: symbol)
+            .environment(\.symbolVariants, .none)
+    }
+}
+
 /// A tab's screen, made once. Choosing a tab builds the whole tab bar again; a screen written
 /// there directly would be made anew each time, with its stores, and then redrawn out of sight.
 /// This has nothing in it that could change, so SwiftUI leaves it alone.
@@ -129,4 +150,3 @@ extension SearchView: TabScreen {}
 extension TripReportView: TabScreen {}
 extension PlannerChatView: TabScreen {}
 extension SavedView: TabScreen {}
-extension SettingsView: TabScreen {}

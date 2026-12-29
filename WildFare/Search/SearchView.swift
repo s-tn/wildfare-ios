@@ -445,10 +445,29 @@ struct SearchView: View {
         VStack(alignment: .leading, spacing: 0) {
             HStack {
                 Text("WildFare").capsLabel()
+                    .lineLimit(1)
                     .accessibilityAddTraits(.isHeader)
                 Spacer()
                 DayToggle(day: mapDay, quiet: mapOpen, onPick: pick)
+                // Settings is opened now and then, so it lives here rather than in a tab.
+                Button {
+                    AppNavigator.shared.openSettings()
+                } label: {
+                    Image(systemName: "gearshape")
+                        .font(.body)
+                        .foregroundStyle(Theme.ink)
+                        // As tall as the day toggle beside it.
+                        .frame(width: 50, height: 50)
+                        .glassCapsule(interactive: true)
+                }
+                .buttonStyle(.press)
+                .accessibilityLabel("Settings")
+                .accessibilityShowsLargeContentViewer()
+                .padding(.leading, 8)
             }
+            // The day toggle stops growing here too; with the name and the gear the row would
+            // not fit at the accessibility sizes.
+            .dynamicTypeSize(...DynamicTypeSize.xLarge)
             Group {
                 sentence
                     .padding(.top, 2)
