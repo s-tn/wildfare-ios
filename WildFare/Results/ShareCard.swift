@@ -155,14 +155,8 @@ struct ShareCardView: View {
             HStack(alignment: .top, spacing: 8) {
                 endpoint(code: flight.origin, time: flight.departureTime, dayOffset: 0, alignment: .leading)
                 VStack(spacing: 5) {
-                    HStack(spacing: 6) {
-                        Rectangle().fill(ShareCardView.line).frame(height: 1.5)
-                        Image(systemName: "airplane")
-                            .font(.system(size: 14, weight: .regular))
-                            .foregroundStyle(ShareCardView.green)
-                        Rectangle().fill(ShareCardView.line).frame(height: 1.5)
-                    }
-                    .frame(height: 34)
+                    RouteArcLine(ends: false, plane: true, color: ShareCardView.line, lineWidth: 1.5, planeColor: ShareCardView.green)
+                        .frame(height: 34)
                     Text(Fmt.duration(flight.durationMinutes) ?? "Time unknown")
                         .font(.system(size: 13, weight: .medium))
                         .foregroundStyle(ShareCardView.ink)

@@ -205,10 +205,13 @@ private struct LandShape: Shape {
     func path(in rect: CGRect) -> Path { MapGeography.statesPath(projection) }
 }
 
-/// A flight path between two points on the map, bowed upward a little.
+/// A flight path between two points, bowed upward a little. The maps draw routes with it, and
+/// so does `RouteArcLine` everywhere else, so a route looks the same wherever it appears.
 struct RouteArc: Shape {
     var from: CGPoint
     var to: CGPoint
+    /// The most the control point sits off the straight line; the curve's peak is half this.
+    var maxBow: CGFloat = 42
 
     var animatableData: AnimatablePair<CGPoint.AnimatableData, CGPoint.AnimatableData> {
         get { AnimatablePair(from.animatableData, to.animatableData) }
@@ -223,7 +226,7 @@ struct RouteArc: Shape {
     private var control: CGPoint {
         // Bowed to the side of the route that faces up, so one going straight north still curves.
         let side: CGFloat = to.x >= from.x ? 1 : -1
-        let bow = min(length * 0.2, 42) * side / length
+        let bow = min(length * 0.2, maxBow) * side / length
         return CGPoint(x: (from.x + to.x) / 2 + (to.y - from.y) * bow, y: (from.y + to.y) / 2 - (to.x - from.x) * bow)
     }
 
