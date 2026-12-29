@@ -196,17 +196,12 @@ struct FlightDetailView: View {
         }
         return HStack(alignment: .top) {
             heroEnd(code: ends.from.origin, time: ends.from.departureTime, later: 0, alignment: .leading)
-            // A thin line with a plane on it joins the two ends.
-            HStack(spacing: 8) {
-                Rectangle().fill(Theme.outline).frame(height: 1)
-                Image(systemName: "airplane")
-                    .font(.footnote)
-                    .foregroundStyle(Theme.ember)
-                Rectangle().fill(Theme.outline).frame(height: 1)
-            }
-            .frame(minWidth: 40)
-            .padding(.horizontal, 10)
-            .padding(.top, 24)
+            // The route's arc, with the plane at its top, joins the two ends.
+            RouteArcLine(ends: false, plane: true, color: Theme.outline)
+                .frame(minWidth: 40)
+                .frame(height: 24)
+                .padding(.horizontal, 10)
+                .padding(.top, 14)
             heroEnd(code: ends.to.destination, time: ends.to.arrivalTime, later: later, alignment: .trailing)
         }
         .listRowBackground(Color.clear)

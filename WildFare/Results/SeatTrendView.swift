@@ -351,6 +351,9 @@ struct SeatTrendSection: View {
 
     @State private var phase: Phase = .loading
     @State private var attempt = 0
+    /// When the server's answer arrived: its `departsInHours` counts from then, so take-off is
+    /// fixed once here rather than drifting with every redraw.
+    @State private var answeredAt: Date?
 
     private enum Phase: Equatable {
         case loading
@@ -401,6 +404,7 @@ struct SeatTrendSection: View {
         do {
             let trends = try await APIClient(baseURL: AppConfig.baseURL).seatTrends(for: [flight])
             guard let trend = trends[flight.key] else { throw APIError.unexpectedResponse }
+            answeredAt = Date()
             phase = .loaded(trend)
         } catch {
             if Task.isCancelled { return }
@@ -444,14 +448,54 @@ struct SeatTrendSection: View {
     @ViewBuilder
     private func history(_ trend: SeatTrend) -> some View {
         let readings = trend.readings
-        if readings.count >= 2 {
-            Chart(readings) { reading in
-                LineMark(x: .value("Time", reading.date), y: .value("Seats", reading.seats))
-                    .foregroundStyle(Theme.accent)
-                PointMark(x: .value("Time", reading.date), y: .value("Seats", reading.seats))
-                    .foregroundStyle(Theme.accent)
-                    .symbolSize(24)
+        if readings.count >= 2, let first = readings.first {
+            // What has happened is drawn; what is still to come before take-off is left as
+            // open sky past a line at now. That stretch is shown only while it is no longer
+            // than the record itself: otherwise the readings would shrink to a sliver, so the
+            // chart stops at now.
+            // Take-off is drawn only from a fresh answer, whose time is known. The phone's clock
+            // can run behind the server's, so the chart starts at whichever is earlier and ends
+            // at whichever is later, and a reading "from the future" still lands inside it.
+            let now = Date()
+            let start = min(first.date, now)
+            let recorded = now.timeIntervalSince(start)
+            let takeoff: Date? = {
+                guard let answeredAt, let hours = trend.departsInHours else { return nil }
+                let moment = answeredAt.addingTimeInterval(hours * 3600)
+                let ahead = moment.timeIntervalSince(now)
+                return ahead > 0 && ahead <= recorded ? moment : nil
+            }()
+            let end = max(takeoff ?? now, now, readings.last?.date ?? now)
+            // With take-off close to now the two captions would collide; the shading says it.
+            let labelsNow = takeoff.map { $0.timeIntervalSince(now) / $0.timeIntervalSince(start) >= 0.2 } ?? true
+            Chart {
+                if let takeoff {
+                    RectangleMark(xStart: .value("Time", now), xEnd: .value("Time", takeoff))
+                        .foregroundStyle(Theme.line.opacity(0.5))
+                        .accessibilityHidden(true)
+                    RuleMark(x: .value("Time", takeoff))
+                        .foregroundStyle(Theme.muted)
+                        .lineStyle(StrokeStyle(lineWidth: 1, dash: [3, 3]))
+                        .annotation(position: .top, alignment: .trailing) {
+                            Text("Takes off").aside(.caption2)
+                        }
+                        .accessibilityHidden(true)
+                }
+                RuleMark(x: .value("Time", now))
+                    .foregroundStyle(Theme.muted)
+                    .annotation(position: .top, alignment: takeoff == nil ? .trailing : .center) {
+                        if labelsNow { Text("Now").aside(.caption2) }
+                    }
+                    .accessibilityHidden(true)
+                ForEach(readings) { reading in
+                    LineMark(x: .value("Time", reading.date), y: .value("Seats", reading.seats))
+                        .foregroundStyle(Theme.accent)
+                    PointMark(x: .value("Time", reading.date), y: .value("Seats", reading.seats))
+                        .foregroundStyle(Theme.accent)
+                        .symbolSize(24)
+                }
             }
+            .chartXScale(domain: start...end)
             .chartYScale(domain: 0...max((readings.map(\.seats).max() ?? 0) + 1, 4))
             .chartYAxis {
                 AxisMarks(position: .leading, values: .automatic(desiredCount: 4))

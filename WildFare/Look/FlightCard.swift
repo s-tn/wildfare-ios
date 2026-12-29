@@ -247,38 +247,13 @@ private struct SegmentRows: View {
     }
 }
 
-/// The line a flight is drawn along: a hairline with a dot at each end and a ring for each stop.
+/// The line a flight is drawn along: the route's arc, with a dot at each end and a ring for each stop.
 private struct FlightLine: View {
     let stops: Int
 
     var body: some View {
-        HStack(spacing: 0) {
-            dot
-            segment
-            // More than three stops would crowd the line; three rings say "several".
-            ForEach(0..<min(max(stops, 0), 3), id: \.self) { _ in
-                Circle()
-                    .strokeBorder(Theme.ember, lineWidth: 1.5)
-                    .background(Circle().fill(Theme.sheet))
-                    .frame(width: 8, height: 8)
-                segment
-            }
-            dot
-        }
-        .accessibilityHidden(true)
-    }
-
-    private var dot: some View {
-        Circle()
-            .fill(Theme.ink)
-            .frame(width: 6, height: 6)
-    }
-
-    private var segment: some View {
-        Rectangle()
-            .fill(Theme.ink.opacity(0.45))
-            .frame(height: 1)
-            .frame(maxWidth: .infinity)
+        RouteArcLine(stops: stops)
+            .frame(height: 14)
     }
 }
 
