@@ -342,7 +342,7 @@ struct FlightCard: View {
         }
         .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .glass(radius: FlightCard.radius)
+        .skyCard(radius: FlightCard.radius)
         .contentShape(Rectangle())
     }
 

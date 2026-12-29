@@ -2,7 +2,7 @@ import SwiftUI
 
 // MARK: - Panel
 
-/// A pane of glass on the trip screen, under a small title in capitals.
+/// A card on the trip screen, under a small title in capitals.
 struct DetailPanel<Content: View>: View {
     let title: String
     var trailing: String?
@@ -23,7 +23,7 @@ struct DetailPanel<Content: View>: View {
         }
         .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .glass(radius: Theme.glassRadius)
+        .skyCard(radius: Theme.glassRadius)
         .detailRow()
     }
 }
@@ -655,7 +655,7 @@ struct TileLabelStyle: LabelStyle {
         }
         .padding(.horizontal, 6)
         .frame(maxWidth: .infinity, minHeight: 64)
-        .glass(radius: Theme.cardRadius)
+        .skyCard(radius: Theme.cardRadius)
         .contentShape(Rectangle())
     }
 }

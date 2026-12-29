@@ -30,6 +30,11 @@ enum Theme {
     static let sheet = dynamic(0xFFFFFF, 0x13224D)
     /// A light wash for a block that sits on glass or straight on the sky.
     static let card = dynamic(0xFFFFFF, 0.3, 0xFFFFFF, 0.1)
+    /// A card's wash and edge: enough to group a row, thin enough that the sky shows through.
+    /// At night the wash is navy, not white: white would lift the sky under the pale text and
+    /// leave the quieter lines too faint to read.
+    static let skyCard = dynamic(0xFFFFFF, 0.42, 0x0A1540, 0.30)
+    static let skyCardEdge = dynamic(0xFFFFFF, 0.75, 0xFFFFFF, 0.14)
     static let line = dynamic(0x0A1F44, 0.12, 0xFFFFFF, 0.16)
     static let outline = dynamic(0x0A1F44, 0.3, 0xFFFFFF, 0.34)
     /// Things to tap. The same as the ink: this look has one colour and one accent.
@@ -207,11 +212,11 @@ struct PlaneGlyph: Shape {
 // MARK: - Cards
 
 extension View {
-    /// A pane of glass with content on it.
+    /// A card with content on it.
     func themeCard(padding: CGFloat = 14) -> some View {
         self.padding(padding)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .glass(radius: Theme.cardRadius)
+            .skyCard(radius: Theme.cardRadius)
     }
 }
 
@@ -232,7 +237,7 @@ enum DayClock {
 
 // MARK: - Small pieces
 
-/// A way into one of the planning tools: its name, on glass.
+/// A way into one of the planning tools: its name, on a card.
 struct TileLabel: View {
     let title: String
 
@@ -246,7 +251,7 @@ struct TileLabel: View {
             .padding(.horizontal, 12)
             .padding(.vertical, 8)
             .frame(maxWidth: .infinity, minHeight: 62, alignment: .leading)
-            .glass(radius: Theme.cardRadius, interactive: true)
+            .skyCard(radius: Theme.cardRadius)
             .contentShape(Rectangle())
     }
 }
