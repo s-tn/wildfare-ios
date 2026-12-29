@@ -100,8 +100,8 @@ private struct ShareCard: View {
 
     private func words(_ title: String, _ detail: String) -> some View {
         VStack(spacing: 8) {
-            Text(title).font(.system(.largeTitle, design: .serif)).foregroundStyle(ink)
-            Text(detail).font(.system(.body, design: .serif)).italic().foregroundStyle(ink.opacity(0.74))
+            Text(title).font(.serif(.largeTitle)).foregroundStyle(ink)
+            Text(detail).font(.serif(.body)).italic().foregroundStyle(ink.opacity(0.74))
         }
         .multilineTextAlignment(.center)
     }

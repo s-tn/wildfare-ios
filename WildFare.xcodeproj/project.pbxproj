@@ -173,6 +173,11 @@
 			path = WildFareWatchWidget;
 			sourceTree = "<group>";
 		};
+		A35CA8F28A85C9D4E90A7A9D /* Fonts */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Fonts;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -222,6 +227,7 @@
 				18B7A2DE5FDD61F48FD6A774 /* WildFareWidget */,
 				26BDEC8C0AAEE11E61E7F015 /* WildFareShare */,
 				A79AF8428DEA74E2F5DBF669 /* WatchShared */,
+				A35CA8F28A85C9D4E90A7A9D /* Fonts */,
 				9934B86EA54DB9983F15E9B8 /* WildFareWatch */,
 				034AA874AC3BF9BB2F9E6AC4 /* WildFareWatchWidget */,
 				A206EC1323261F061B79BF3A /* Info.plist */,
@@ -260,6 +266,7 @@
 			fileSystemSynchronizedGroups = (
 				26BDEC8C0AAEE11E61E7F015 /* WildFareShare */,
 				E73865D69C670C9E1B44D3A6 /* Shared */,
+				A35CA8F28A85C9D4E90A7A9D /* Fonts */,
 			);
 			name = WildFareShare;
 			productName = WildFareShare;
@@ -287,6 +294,7 @@
 				E17348F5749D5C6FAF885418 /* WildFare */,
 				E73865D69C670C9E1B44D3A6 /* Shared */,
 				A79AF8428DEA74E2F5DBF669 /* WatchShared */,
+				A35CA8F28A85C9D4E90A7A9D /* Fonts */,
 			);
 			name = WildFare;
 			productName = WildFare;
@@ -309,6 +317,7 @@
 				18B7A2DE5FDD61F48FD6A774 /* WildFareWidget */,
 				E73865D69C670C9E1B44D3A6 /* Shared */,
 				A79AF8428DEA74E2F5DBF669 /* WatchShared */,
+				A35CA8F28A85C9D4E90A7A9D /* Fonts */,
 			);
 			name = WildFareWidget;
 			productName = WildFareWidget;
@@ -332,6 +341,7 @@
 			fileSystemSynchronizedGroups = (
 				9934B86EA54DB9983F15E9B8 /* WildFareWatch */,
 				A79AF8428DEA74E2F5DBF669 /* WatchShared */,
+				A35CA8F28A85C9D4E90A7A9D /* Fonts */,
 			);
 			name = WildFareWatch;
 			productName = WildFareWatch;
@@ -353,6 +363,7 @@
 			fileSystemSynchronizedGroups = (
 				034AA874AC3BF9BB2F9E6AC4 /* WildFareWatchWidget */,
 				A79AF8428DEA74E2F5DBF669 /* WatchShared */,
+				A35CA8F28A85C9D4E90A7A9D /* Fonts */,
 			);
 			name = WildFareWatchWidget;
 			productName = WildFareWatchWidget;

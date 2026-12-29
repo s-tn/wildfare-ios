@@ -9,9 +9,6 @@ enum WatchTheme {
 }
 
 extension Font {
-    /// Names and headlines.
-    static func serif(_ style: Font.TextStyle) -> Font { .system(style, design: .serif, weight: .regular) }
-
     /// Times: thin when large, light below that so they stay readable.
     static func figure(_ style: Font.TextStyle) -> Font {
         switch style {

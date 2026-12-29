@@ -751,14 +751,9 @@ enum SkyChrome {
     /// Screen titles in the app's serif, in ink, instead of the system's bold sans.
     static func apply() {
         let ink = UIColor { traits in UIColor(hex: traits.userInterfaceStyle == .dark ? 0xEEF3FF : 0x0A1F44) }
-        func serif(_ style: UIFont.TextStyle, weight: UIFont.Weight) -> UIFont {
-            let base = UIFontDescriptor.preferredFontDescriptor(withTextStyle: style)
-                .addingAttributes([.traits: [UIFontDescriptor.TraitKey.weight: weight]])
-            return UIFont(descriptor: base.withDesign(.serif) ?? base, size: 0)
-        }
         let bar = UINavigationBar.appearance()
-        bar.titleTextAttributes = [.font: serif(.headline, weight: .regular), .foregroundColor: ink]
-        bar.largeTitleTextAttributes = [.font: serif(.largeTitle, weight: .light), .foregroundColor: ink]
+        bar.titleTextAttributes = [.font: Serif.uiFont(.headline, weight: .regular), .foregroundColor: ink]
+        bar.largeTitleTextAttributes = [.font: Serif.uiFont(.largeTitle, weight: .light), .foregroundColor: ink]
     }
 }
 

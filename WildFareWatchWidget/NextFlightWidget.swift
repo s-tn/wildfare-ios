@@ -101,7 +101,7 @@ struct NextFlightFace: View {
                         .widgetAccentable()
                     if time != nil {
                         Text(lands != nil ? "lands" : flight.isToday(at: entry.date) ? (leaving ? "leave" : "flies") : flight.shortDay() ?? "")
-                            .font(.system(size: 10, design: .serif)).italic()
+                            .font(.serif(fixedSize: 10)).italic()
                     }
                 }
                 .lineLimit(1)
@@ -120,7 +120,7 @@ struct NextFlightFace: View {
             if let next = entry.next {
                 let flight = next.flight
                 Text("\(flight.originCity) to \(flight.destinationCity)")
-                    .font(.system(.headline, design: .serif, weight: .regular))
+                    .font(.serif(.headline))
                     .minimumScaleFactor(0.7)
                 let landing = flight.landing(at: entry.date)
                 Text([landing == nil ? flight.dayLabel(at: entry.date) : nil, flight.departureTime(), flight.number].compactMap { $0 }.joined(separator: ", "))
@@ -136,8 +136,8 @@ struct NextFlightFace: View {
                         .widgetAccentable()
                 }
             } else {
-                Text("No flights booked").font(.system(.headline, design: .serif, weight: .regular))
-                Text("Trips saved on your iPhone show here").font(.system(.footnote, design: .serif)).italic()
+                Text("No flights booked").font(.serif(.headline))
+                Text("Trips saved on your iPhone show here").font(.serif(.footnote)).italic()
             }
         }
         .lineLimit(entry.next == nil ? 2 : 1)

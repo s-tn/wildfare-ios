@@ -17,14 +17,14 @@ struct WatchedTripLiveActivity: Widget {
             return DynamicIsland {
                 DynamicIslandExpandedRegion(.leading) {
                     Label(context.attributes.title, systemImage: "airplane")
-                        .font(.system(.headline, design: .serif, weight: .regular))
+                        .font(.serif(.headline))
                         .lineLimit(1)
                         .minimumScaleFactor(0.7)
                 }
                 DynamicIslandExpandedRegion(.trailing) {
                     if state.seatsOpen, let cents = state.minPriceCents {
                         Text(WidgetFormat.price(cents))
-                            .font(.system(.headline, design: .serif, weight: .regular))
+                            .font(.serif(.headline))
                             .monospacedDigit()
                             .foregroundStyle(CardLook.gold)
                     }
@@ -32,7 +32,7 @@ struct WatchedTripLiveActivity: Widget {
                 DynamicIslandExpandedRegion(.bottom) {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(state.headline)
-                            .font(.system(.subheadline, design: .serif))
+                            .font(.serif(.subheadline))
                             .foregroundStyle(state.seatsOpen ? CardLook.gold : .primary)
                         Text(state.detail(day: context.attributes.dayLabel, isStale: context.isStale))
                             .font(.caption)

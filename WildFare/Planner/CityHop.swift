@@ -671,7 +671,7 @@ private struct CityHopMap: View {
                 }
                 ForEach(labels(codes, at: point, in: area), id: \.code) { label in
                     Text(Airports.city(label.code))
-                        .font(.system(size: 13, design: .serif))
+                        .font(.serif(fixedSize: 13))
                         .foregroundStyle(Theme.ink)
                         .fixedSize()
                         .position(label.point)

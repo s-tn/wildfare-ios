@@ -119,11 +119,11 @@ struct NextTripFace: View {
         VStack(alignment: .leading, spacing: 4) {
             caps("Next trip")
             Text("No trips booked")
-                .font(.system(.title3, design: .serif))
+                .font(.serif(.title3))
                 .foregroundStyle(CardLook.ink)
             Spacer(minLength: 0)
             Text("Trips saved in the app count down here")
-                .font(.system(.footnote, design: .serif)).italic()
+                .font(.serif(.footnote)).italic()
                 .foregroundStyle(CardLook.muted)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
@@ -134,13 +134,13 @@ struct NextTripFace: View {
         return VStack(alignment: .leading, spacing: 2) {
             caps(next.flight.landing(at: entry.date) == nil ? next.flight.dayLabel(at: entry.date) ?? "Next trip" : "In the air")
             Text(next.goingTo)
-                .font(.system(.title2, design: .serif))
+                .font(.serif(.title2))
                 .foregroundStyle(CardLook.ink)
                 .lineLimit(2)
                 .minimumScaleFactor(0.7)
             Spacer(minLength: 4)
             Text(call.words)
-                .font(.system(.subheadline, design: .serif)).italic()
+                .font(.serif(.subheadline)).italic()
                 .foregroundStyle(CardLook.muted)
             HStack(alignment: .firstTextBaseline, spacing: 5) {
                 Text(call.figure)
@@ -149,7 +149,7 @@ struct NextTripFace: View {
                     .foregroundStyle(CardLook.gold)
                     .widgetAccentable()
                 if let after = call.after {
-                    Text(after).font(.system(.body, design: .serif)).italic().foregroundStyle(CardLook.ink)
+                    Text(after).font(.serif(.body)).italic().foregroundStyle(CardLook.ink)
                 }
             }
             .lineLimit(1)
@@ -200,7 +200,7 @@ struct NextTripFace: View {
                 .monospacedDigit()
                 .foregroundStyle(CardLook.ink)
             if let number = flight.number {
-                Text(number).font(.system(.caption, design: .serif)).italic().foregroundStyle(CardLook.muted)
+                Text(number).font(.serif(.caption)).italic().foregroundStyle(CardLook.muted)
             }
         }
         .lineLimit(1)
@@ -221,13 +221,13 @@ struct NextTripFace: View {
         VStack(alignment: .leading, spacing: 1) {
             if let next = entry.next {
                 let words = line(next).trimmingCharacters(in: CharacterSet(charactersIn: ", "))
-                Text(next.goingTo).font(.system(.headline, design: .serif, weight: .regular))
+                Text(next.goingTo).font(.serif(.headline))
                 Text(words.prefix(1).uppercased() + words.dropFirst()).font(.system(.body, weight: .light)).monospacedDigit().widgetAccentable()
                 Text([next.flight.dayLabel(at: entry.date), next.flight.departureTime(), next.flight.number].compactMap { $0 }.joined(separator: ", "))
                     .font(.system(.footnote, weight: .light))
                     .monospacedDigit()
             } else {
-                Text("No trips booked").font(.system(.headline, design: .serif, weight: .regular))
+                Text("No trips booked").font(.serif(.headline))
             }
         }
         .lineLimit(1)
