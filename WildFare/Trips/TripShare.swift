@@ -176,7 +176,7 @@ final class TripShareStore {
         }
         // The access token in Settings is for the server in Settings, so it is not sent to another one.
         guard share.isOnCurrentServer else {
-            problems[id] = "The link is on \(share.server.host() ?? "another server"), and the app now uses a different server. Change it back in Settings to stop sharing."
+            problems[id] = "The link is on \(share.server.host() ?? "another server"), and the app now uses a different server. Change it back in Settings, under the gear on Explore, to stop sharing."
             return false
         }
         do {

@@ -58,7 +58,7 @@ enum APIError: Error {
             case .networkConnectionLost:
                 return "The connection dropped. Try again in a moment."
             case .cannotConnectToHost, .cannotFindHost:
-                return "Can't reach the flight server. Make sure it is running, then check its address in Settings."
+                return "Can't reach the flight server. Make sure it is running, then check its address in Settings, under the gear on Explore."
             case .timedOut:
                 return "The flight server took too long to respond."
             default:

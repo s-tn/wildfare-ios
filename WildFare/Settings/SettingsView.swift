@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct SettingsView: View {
+    @Environment(\.dismiss) private var dismiss
     @Environment(AlertsStore.self) private var alerts
     @AppStorage(AppConfig.serverURLKey) private var serverURL = AppConfig.defaultServerURL
     @AppStorage(AppConfig.homeAirportKey) private var homeAirport = AppConfig.defaultHomeAirport
@@ -157,6 +158,11 @@ struct SettingsView: View {
             }
             .themedList()
             .navigationTitle("Settings")
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Done") { dismiss() }.tint(Theme.accent)
+                }
+            }
             .sheet(isPresented: $pickingHome) {
                 AirportPicker(title: "Home airport", selection: [homeAirport], allowAnywhere: false, limit: 1) { codes in
                     if let code = codes.first { homeAirport = code }

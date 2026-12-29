@@ -156,8 +156,33 @@ final class TripReportLink {
     }
 
     var request: Request?
+    /// A report asked for while Settings was up. Two sheets can't be shown at once, so this
+    /// waits until Settings has gone, then becomes `request`.
+    var held: Request?
 
     private init() {}
+
+    func show(_ request: Request) {
+        if AppNavigator.shared.settingsOpen {
+            held = request
+            AppNavigator.shared.settingsOpen = false
+        } else {
+            self.request = request
+        }
+    }
+
+    /// Drops any report waiting to be shown, for a route that takes the screen instead.
+    func clear() {
+        request = nil
+        held = nil
+    }
+
+    /// Called once Settings has gone.
+    func releaseHeld() {
+        guard let held else { return }
+        self.held = nil
+        request = held
+    }
 
     /// Call with a tapped notification's `userInfo`. Resolves true when it was a trip report,
     /// in which case the app has been asked to show it and nothing else should handle the tap.
@@ -166,7 +191,7 @@ final class TripReportLink {
         let id = (userInfo["reportId"] as? String) ?? (userInfo["alertId"] as? String)
         await MainActor.run {
             // Straight to the report itself; the list only when the notification named none.
-            if let id { shared.request = Request(reportId: id) } else { AppNavigator.shared.openReports() }
+            if let id { shared.show(Request(reportId: id)) } else { AppNavigator.shared.openReports() }
         }
         return true
     }
