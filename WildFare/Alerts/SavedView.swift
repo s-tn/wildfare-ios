@@ -44,6 +44,10 @@ struct SavedView: View {
                         Label(problem, systemImage: "exclamationmark.triangle")
                             .font(.subheadline)
                             .foregroundStyle(Theme.warning)
+                        if SettingsFix.applies(to: problem) {
+                            // Its own row, so a tap on the message isn't taken as one on the button.
+                            SettingsFix(problem, small: true)
+                        }
                     }
                 }
 

@@ -172,6 +172,7 @@ struct PlannerChatView: View {
                             Task { await store.refreshStatus(deviceId: alerts.deviceId) }
                         }
                         .font(.footnote)
+                        SettingsFix(reason, small: true)
                     }
                 }
             }

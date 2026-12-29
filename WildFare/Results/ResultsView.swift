@@ -533,10 +533,7 @@ struct FlightListView: View {
                 Text("Below are the results from \(saved.formatted(date: .abbreviated, time: .shortened))\(run.earlierFound.map { ", the cheapest \(run.results.count) of \($0)" } ?? ""). Seats may have gone since.")
                     .aside()
             }
-            Button("Try again") {
-                run.restart()
-            }
-                .buttonStyle(InkButtonStyle())
+            FailureButtons(message: message) { run.restart() }
         }
     }
 }

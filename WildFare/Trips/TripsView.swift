@@ -315,6 +315,7 @@ struct TripView: View {
                     case .failed(let message):
                         Label(message, systemImage: "exclamationmark.triangle").foregroundStyle(Theme.warning)
                         Button("Try again") { run.restart() }
+                        SettingsFix(message)
                     case .finished, .stopped:
                         Text(trip.homeIsOnSale ? "None open right now." : "No seats home yet. They usually open the day before.").foregroundStyle(Theme.muted)
                     }
@@ -324,6 +325,7 @@ struct TripView: View {
                         Label(message, systemImage: "exclamationmark.triangle").foregroundStyle(Theme.warning)
                         Text("These seats are from \(earlier). They may have gone since.").foregroundStyle(Theme.muted)
                         Button("Try again") { run.restart() }
+                        SettingsFix(message)
                     } else {
                         Text("Seats from \(earlier)\(run.isSearching ? ". Checking again…" : "")").foregroundStyle(Theme.muted)
                     }

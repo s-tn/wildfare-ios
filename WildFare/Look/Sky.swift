@@ -226,6 +226,62 @@ struct SkyLoader: View {
     }
 }
 
+/// A way to Settings beside an error that is fixed there: the server's address. Draws
+/// nothing for any other message. Presents Settings itself, as the error may already be
+/// inside a sheet, where the app's own Settings sheet can't open.
+struct SettingsFix: View {
+    let message: String
+    /// A text button, for errors set small in a footnote; otherwise an outlined one.
+    var small = false
+    @State private var showing = false
+
+    init(_ message: String, small: Bool = false) {
+        self.message = message
+        self.small = small
+    }
+
+    /// Some messages lead with what failed ("Couldn't look for newer reports.") and then
+    /// give the reason, so this looks at the end.
+    static func applies(to message: String) -> Bool {
+        message.hasSuffix(APIError.unreachable)
+    }
+
+    var body: some View {
+        if SettingsFix.applies(to: message) {
+            Group {
+                if small {
+                    Button("Open Settings") { showing = true }
+                        .font(.footnote)
+                } else {
+                    Button("Open Settings") { showing = true }
+                        .buttonStyle(OutlineButtonStyle())
+                }
+            }
+            .sheet(isPresented: $showing) {
+                SettingsView()
+                    .tint(Theme.tint)
+            }
+        }
+    }
+}
+
+/// "Try again" and, when it would help, "Open Settings": side by side, or stacked once
+/// the text is too large for two buttons in a row.
+struct FailureButtons: View {
+    let message: String
+    let retry: () -> Void
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    var body: some View {
+        let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: 10)) : AnyLayout(HStackLayout(spacing: 10))
+        layout {
+            Button("Try again", action: retry)
+                .buttonStyle(InkButtonStyle())
+            SettingsFix(message)
+        }
+    }
+}
+
 /// "Nothing here", in the app's own hand.
 struct SkyEmpty: View {
     let title: String

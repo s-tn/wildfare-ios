@@ -44,6 +44,10 @@ enum APIError: Error {
         return .server(message ?? "The flight server returned an error (\(status)).")
     }
 
+    /// What `describe` says when the server can't be reached at its address. Screens compare
+    /// against it to offer a way to Settings, where the address is.
+    static let unreachable = "Can't reach the flight server. Make sure it is running, then check its address in Settings, under the gear on Explore."
+
     static func describe(_ error: Error) -> String {
         if let error = error as? APIError {
             switch error {
@@ -58,7 +62,7 @@ enum APIError: Error {
             case .networkConnectionLost:
                 return "The connection dropped. Try again in a moment."
             case .cannotConnectToHost, .cannotFindHost:
-                return "Can't reach the flight server. Make sure it is running, then check its address in Settings, under the gear on Explore."
+                return unreachable
             case .timedOut:
                 return "The flight server took too long to respond."
             default:
