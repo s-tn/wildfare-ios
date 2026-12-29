@@ -500,7 +500,7 @@ private struct PlaceScene: View, Animatable {
                 .font(.system(size: 14, weight: .light)).monospacedDigit()
                 .foregroundStyle(spot.fare.isGoWild ? Theme.ember : Theme.muted)
             let label = context.resolve(named
-                ? Text("\(Text(Airports.city(spot.fare.code)).font(.system(size: 13, design: .serif)).foregroundStyle(Theme.ink)) \(price)")
+                ? Text("\(Text(Airports.city(spot.fare.code)).font(.serif(fixedSize: 13)).foregroundStyle(Theme.ink)) \(price)")
                 : price)
             let room = label.measure(in: CGSize(width: 260, height: 30))
             // Over its place, or a little to the side of it where the screen ends.

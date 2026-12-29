@@ -33,15 +33,15 @@ struct WatchedTripLockScreen: View {
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 Text(attributes.title)
-                    .font(.system(.title3, design: .serif))
+                    .font(.serif(.title3))
                     .foregroundStyle(CardLook.ink)
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
                 Text(state.headline)
-                    .font(.system(.subheadline, design: .serif))
+                    .font(.serif(.subheadline))
                     .foregroundStyle(state.seatsOpen ? CardLook.gold : CardLook.ink)
                 Text(state.detail(day: attributes.dayLabel, isStale: isStale))
-                    .font(.system(.caption, design: .serif)).italic()
+                    .font(.serif(.caption)).italic()
                     .foregroundStyle(isStale ? CardLook.gold : CardLook.muted)
                     .lineLimit(2)
             }

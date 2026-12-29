@@ -207,7 +207,7 @@ private struct PassRoutes: View {
                 }
                 ForEach(named, id: \.code) { label in
                     Text(Airports.city(label.code))
-                        .font(.system(size: 12, design: .serif))
+                        .font(.serif(fixedSize: 12))
                         .foregroundStyle(Theme.ink)
                         .fixedSize()
                         .position(label.point)

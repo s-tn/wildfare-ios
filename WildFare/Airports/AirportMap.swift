@@ -188,7 +188,7 @@ private struct AirportScene: View, Animatable {
     /// The code from afar, the city from closer by, with the fare where one is known.
     private func name(_ spot: Spot, strong: Bool) -> Text {
         let place = strong || zoom >= 2
-            ? Text(Airports.city(spot.code)).font(.system(size: strong ? 15 : 13, design: .serif)).foregroundStyle(Theme.ink)
+            ? Text(Airports.city(spot.code)).font(.serif(fixedSize: strong ? 15 : 13)).foregroundStyle(Theme.ink)
             : Text(spot.code).font(.system(size: 10, weight: .medium)).tracking(0.8).foregroundStyle(Theme.ink)
         guard zoom >= 2, !strong, let fare = spot.fare else { return place }
         let price = Text(fare.roundedPrice).font(.system(size: 13, weight: .light)).foregroundStyle(fare.isGoWild ? Theme.ember : Theme.muted)

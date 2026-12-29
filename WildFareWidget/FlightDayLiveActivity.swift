@@ -97,7 +97,7 @@ struct FlightDayLockScreen: View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .firstTextBaseline, spacing: 12) {
                 Text(state.headline(flight))
-                    .font(.system(.title3, design: .serif))
+                    .font(.serif(.title3))
                     .foregroundStyle(CardLook.ink)
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
@@ -116,7 +116,7 @@ struct FlightDayLockScreen: View {
             }
             .foregroundStyle(CardLook.ink)
             Text(state.detail(flight, isStale: isStale))
-                .font(.system(.footnote, design: .serif)).italic()
+                .font(.serif(.footnote)).italic()
                 .foregroundStyle(state.delay != nil && !isStale ? CardLook.gold : CardLook.muted)
                 .lineLimit(2)
         }
@@ -148,9 +148,9 @@ struct FlightDayLiveActivity: Widget {
                 DynamicIslandExpandedRegion(.bottom) {
                     VStack(alignment: .leading, spacing: 2) {
                         FlightLine(progress: state.progress, flying: state.stage == "flying").padding(.bottom, 6)
-                        Text(state.headline(flight)).font(.system(.headline, design: .serif, weight: .regular))
+                        Text(state.headline(flight)).font(.serif(.headline))
                         Text(state.detail(flight, isStale: context.isStale))
-                            .font(.system(.footnote, design: .serif)).italic()
+                            .font(.serif(.footnote)).italic()
                             .foregroundStyle(state.delay == nil ? CardLook.muted : CardLook.gold)
                             .lineLimit(2)
                     }

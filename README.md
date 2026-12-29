@@ -100,6 +100,7 @@ WildFareShare/        Share extension for booking emails
 WildFareWatch/        Watch app
 WatchShared/          Code shared by the phone and the Watch
 WildFareWatchWidget/  Watch complications
+Fonts/                Newsreader, the serif, in every target (SIL Open Font License, in Newsreader-OFL.txt)
 tools/                Tests and the icon renderer
 design/               The look, as a mockup (open in a browser)
 docs/screenshots/     The pictures above

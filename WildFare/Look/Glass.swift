@@ -144,11 +144,6 @@ private struct GlassRim: View {
 // MARK: - Type
 
 extension Font {
-    /// Names and headlines: the system serif.
-    static func serif(_ style: Font.TextStyle, weight: Font.Weight = .regular) -> Font {
-        .system(style, design: .serif, weight: weight)
-    }
-
     /// Times, fares and airport codes: thin for the large sizes, light below that so small
     /// figures stay readable over the sky.
     static func figure(_ style: Font.TextStyle) -> Font {
