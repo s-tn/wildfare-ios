@@ -44,7 +44,7 @@ extension View {
     /// Eases a card in and out at the edges of a scrolling list.
     func edgeSoftened() -> some View {
         scrollTransition(.interactive(timingCurve: .easeOut)) { content, phase in
-            // Scale only: fading a pane of glass costs an extra drawing pass.
+            // Scale only: a fade would let the rows behind show through the card.
             content.scaleEffect(phase.isIdentity ? 1 : 0.95)
         }
     }

@@ -568,7 +568,7 @@ struct PlaceRow: View {
         }
         .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .glass(radius: FlightCard.radius)
+        .skyCard(radius: FlightCard.radius)
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(.isButton)
@@ -815,7 +815,7 @@ struct SkeletonTicket: View {
         .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)
         .loadingTone()
-        .glass(radius: FlightCard.radius)
+        .skyCard(radius: FlightCard.radius)
     }
 
     private func bar(width: CGFloat, height: CGFloat) -> some View {

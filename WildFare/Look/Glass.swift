@@ -28,6 +28,17 @@ extension View {
         }
     }
 
+    /// A card: a thin wash of light over the sky with a hairline edge. Glass is kept for the
+    /// controls that float above the cards.
+    func skyCard(radius: CGFloat) -> some View {
+        background(Theme.skyCard, in: RoundedRectangle(cornerRadius: radius, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: radius, style: .continuous)
+                    .strokeBorder(Theme.skyCardEdge, lineWidth: 0.75)
+                    .allowsHitTesting(false)
+            )
+    }
+
     /// A glass capsule, for small floating controls.
     @ViewBuilder
     func glassCapsule(interactive: Bool = false) -> some View {

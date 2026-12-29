@@ -147,7 +147,7 @@ struct PlannerChatView: View {
                                 .multilineTextAlignment(.leading)
                                 .frame(maxWidth: .infinity, alignment: .leading)
                                 .padding(14)
-                                .glass(radius: Theme.cardRadius)
+                                .skyCard(radius: Theme.cardRadius)
                         }
                         .buttonStyle(.press)
                         .disabled(store.availability == .checking || store.availability == .unknown)

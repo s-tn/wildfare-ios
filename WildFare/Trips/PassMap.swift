@@ -111,7 +111,7 @@ struct PassMapView: View {
                     PassFigures(journey: journey)
                         .padding(18)
                         .frame(maxWidth: .infinity)
-                        .glass()
+                        .skyCard(radius: Theme.glassRadius)
                 }
                 if !trips.isEmpty { JournalList(trips: trips).padding(.top, 8) }
             }

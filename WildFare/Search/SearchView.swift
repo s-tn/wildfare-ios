@@ -341,7 +341,7 @@ struct SearchView: View {
 
     // MARK: Open places
 
-    /// The cheapest places with a seat on the map's day, as rows on one pane of glass.
+    /// The cheapest places with a seat on the map's day, as rows on one card.
     @ViewBuilder
     private var openPlaces: some View {
         if showsLiveFares {
@@ -380,7 +380,7 @@ struct SearchView: View {
                 .loadingTone()
                 .padding(.horizontal, 18)
                 .padding(.vertical, 4)
-                .glass()
+                .skyCard(radius: Theme.glassRadius)
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel("Checking seats")
                 .transition(.poof)
@@ -421,7 +421,7 @@ struct SearchView: View {
                 }
                 .padding(.horizontal, 18)
                 .padding(.vertical, 4)
-                .glass()
+                .skyCard(radius: Theme.glassRadius)
                 .transition(.poof)
             }
         }
@@ -440,7 +440,7 @@ struct SearchView: View {
     // MARK: Sheet
 
     /// The whole home screen, written on the sky: the search as a sentence, the map, then
-    /// the places open today, the latest report and the planning tools on glass.
+    /// the places open today, the latest report and the planning tools on cards.
     private var page: some View {
         VStack(alignment: .leading, spacing: 0) {
             HStack {
@@ -707,7 +707,7 @@ struct SearchView: View {
                     }
                 }
                 .padding(18)
-                .glass()
+                .skyCard(radius: Theme.glassRadius)
                 .contentShape(Rectangle())
             }
             .buttonStyle(.press)

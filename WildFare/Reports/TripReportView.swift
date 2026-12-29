@@ -69,7 +69,7 @@ struct TripReportView: View {
                             }
                             .padding(.horizontal, 18)
                             .padding(.vertical, 4)
-                            .glass()
+                            .skyCard(radius: Theme.glassRadius)
                         }
                         Text(runFooter)
                             .font(.footnote)
@@ -185,7 +185,7 @@ struct TripReportView: View {
                 }
                 .padding(.horizontal, 14)
                 .padding(.vertical, 4)
-                .glass(radius: Theme.cardRadius)
+                .skyCard(radius: Theme.cardRadius)
             }
 
             if let failure = store.runFailure {
