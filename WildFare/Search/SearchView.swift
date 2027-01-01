@@ -197,10 +197,10 @@ struct SearchView: View {
 
     // MARK: Map
 
-    private var map: some View {
+    /// `fares` is `homeFares.fares(route, day: mapDay)`, or none when live fares are off.
+    private func map(_ fares: [HomeFare]) -> some View {
         let day = mapDay
         let status = showsLiveFares ? homeFares.status(route, day: day) : nil
-        let fares = showsLiveFares ? homeFares.fares(route, day: day) : []
         // The pane keeps its place in the page while the map is open; the card grows out of it.
         return Color.clear
             .frame(height: SearchView.mapHeight)
@@ -335,10 +335,10 @@ struct SearchView: View {
 
     /// The cheapest places with a seat on the map's day, as rows on one card.
     @ViewBuilder
-    private var openPlaces: some View {
+    private func openPlaces(_ allFares: [HomeFare]) -> some View {
         if showsLiveFares {
             let day = mapDay
-            let fares = route.isFixed ? [] : homeFares.fares(route, day: day)
+            let fares = route.isFixed ? [] : allFares
             let flights = route.isFixed ? homeFares.flights(route, day: day) : []
             let count = route.isFixed ? flights.count : fares.count
             let status = homeFares.status(route, day: day)
@@ -420,9 +420,9 @@ struct SearchView: View {
     }
 
     /// Changes whenever the list of places should change, so the change can be eased.
-    private var placesKey: String {
+    private func placesKey(_ allFares: [HomeFare]) -> String {
         let day = mapDay
-        let fares = homeFares.fares(route, day: day).prefix(SearchView.placesShown).map(\.id).joined()
+        let fares = allFares.prefix(SearchView.placesShown).map(\.id).joined()
         return "\(day) \(route.origins) \(route.destinations) \(homeFares.status(route, day: day)) \(fares)"
     }
 
@@ -434,7 +434,10 @@ struct SearchView: View {
     /// the places open today, recent searches and the planning tools on cards. Reports
     /// have their own tab.
     private var page: some View {
-        VStack(alignment: .leading, spacing: 0) {
+        // Worked out once here for the map, the places under it and the key that eases them;
+        // each grouping and sorting the day's seats on its own tripled the cost of a redraw.
+        let fares = showsLiveFares ? homeFares.fares(route, day: mapDay) : []
+        return VStack(alignment: .leading, spacing: 0) {
             HStack {
                 Text("WildFare").capsLabel()
                     .lineLimit(1)
@@ -483,12 +486,12 @@ struct SearchView: View {
                 .padding(.top, 8)
             NextTripLine()
 
-            map
+            map(fares)
                 .padding(.top, 14)
                 .riseIn(2)
-            Group { openPlaces }
+            Group { openPlaces(fares) }
                 .riseIn(3)
-                .animation(reduceMotion ? nil : Motion.glass, value: placesKey)
+                .animation(reduceMotion ? nil : Motion.glass, value: placesKey(fares))
             // The searches people come back to sit above the tools they open now and then.
             Group { recentSearches }
                 .riseIn(4)

@@ -72,12 +72,30 @@ final class ResultsCache {
         await loading?.value
     }
 
+    /// A search holds its days as moments and is encoded by the calendar day they fall on here,
+    /// so the same search has another key once the phone changes time zone.
+    private struct KeyID: Hashable {
+        let query: SearchQuery
+        let zone: String
+    }
+
+    /// Keys already worked out. The day strip asks for up to two a day each time it draws, and
+    /// each takes an encode, a parse, a sorted encode and a hash.
+    private static var keys: [KeyID: String] = [:]
+
     /// A search's identity: its encoding, which is the same in every time zone, with keys sorted.
     static func key(_ query: SearchQuery) -> String? {
-        guard let data = try? JSONEncoder().encode(query.essence),
+        let essence = query.essence
+        let id = KeyID(query: essence, zone: TimeZone.autoupdatingCurrent.identifier)
+        if let known = keys[id] { return known }
+        guard let data = try? JSONEncoder().encode(essence),
               let object = try? JSONSerialization.jsonObject(with: data),
               let sorted = try? JSONSerialization.data(withJSONObject: object, options: .sortedKeys) else { return nil }
-        return SHA256.hash(data: sorted).prefix(12).map { String(format: "%02x", $0) }.joined()
+        let key = SHA256.hash(data: sorted).prefix(12).map { String(format: "%02x", $0) }.joined()
+        // Searches differ by day, so this grows slowly; starting over now and then keeps it small.
+        if keys.count >= 500 { keys.removeAll() }
+        keys[id] = key
+        return key
     }
 
     func entry(for query: SearchQuery) -> Entry? {
