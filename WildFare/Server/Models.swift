@@ -2,6 +2,69 @@ import Foundation
 
 // MARK: - Formatting
 
+/// Reads "12/30/2026" and "09:45 PM", the shapes flight times come in, without DateFormatter.
+/// A flight card reads its dates many times each time it draws, and DateFormatter takes about
+/// 300 times as long. Returns nil for any other shape or an impossible date, so the caller can
+/// ask DateFormatter instead.
+enum WallParse {
+    /// Midnight UTC on that day, as the wall-clock formatter gives it.
+    static func day(_ text: String) -> Date? {
+        var text = text
+        return text.withUTF8 { bytes -> Date? in
+            guard bytes.count == 10, bytes[2] == slash, bytes[5] == slash,
+                  let month = number(bytes, 0, 2), let day = number(bytes, 3, 2), let year = number(bytes, 6, 4),
+                  // DateFormatter turns Julian before 1582; flights are never that old, so those go to it.
+                  year >= 1900, (1...12).contains(month), day >= 1, day <= daysIn(month, year) else { return nil }
+            return Date(timeIntervalSince1970: TimeInterval(daysSince1970(year, month, day) * 86_400))
+        }
+    }
+
+    /// Minutes after midnight for "hh:mm AM" or "hh:mm PM".
+    static func minutes(_ text: String) -> Int? {
+        var text = text
+        return text.withUTF8 { bytes -> Int? in
+            guard bytes.count == 8, bytes[2] == colon, bytes[5] == space,
+                  let hour = number(bytes, 0, 2), let minute = number(bytes, 3, 2),
+                  (1...12).contains(hour), (0...59).contains(minute),
+                  bytes[7] | 0x20 == letterM else { return nil }
+            let half = bytes[6] | 0x20
+            guard half == letterA || half == letterP else { return nil }
+            return (hour % 12 + (half == letterP ? 12 : 0)) * 60 + minute
+        }
+    }
+
+    private static let slash = UInt8(ascii: "/"), colon = UInt8(ascii: ":"), space = UInt8(ascii: " ")
+    private static let letterA = UInt8(ascii: "a"), letterP = UInt8(ascii: "p"), letterM = UInt8(ascii: "m")
+
+    private static func number(_ bytes: UnsafeBufferPointer<UInt8>, _ start: Int, _ count: Int) -> Int? {
+        var value = 0
+        for index in start..<(start + count) {
+            let digit = Int(bytes[index]) - 48
+            guard (0...9).contains(digit) else { return nil }
+            value = value * 10 + digit
+        }
+        return value
+    }
+
+    private static func daysIn(_ month: Int, _ year: Int) -> Int {
+        switch month {
+        case 2: return year % 4 == 0 && (year % 100 != 0 || year % 400 == 0) ? 29 : 28
+        case 4, 6, 9, 11: return 30
+        default: return 31
+        }
+    }
+
+    /// Days from 1 Jan 1970 in the Gregorian calendar (Howard Hinnant's days_from_civil).
+    private static func daysSince1970(_ year: Int, _ month: Int, _ day: Int) -> Int {
+        let y = month <= 2 ? year - 1 : year
+        let era = (y >= 0 ? y : y - 399) / 400
+        let yearOfEra = y - era * 400
+        let dayOfYear = (153 * (month + (month > 2 ? -3 : 9)) + 2) / 5 + day - 1
+        let dayOfEra = yearOfEra * 365 + yearOfEra / 4 - yearOfEra / 100 + dayOfYear
+        return era * 146_097 + dayOfEra - 719_468
+    }
+}
+
 enum Fmt {
     private static let posix = Locale(identifier: "en_US_POSIX")
     private static let utc = TimeZone(identifier: "UTC")!
@@ -29,12 +92,21 @@ enum Fmt {
 
     static func wallDay(_ date: String?) -> Date? {
         guard let date else { return nil }
-        return wallDate.date(from: date.trimmingCharacters(in: .whitespaces))
+        let trimmed = date.trimmingCharacters(in: .whitespaces)
+        // The fast reading covers the server's own shape; DateFormatter is the reference for
+        // anything else, so the answer is the same either way.
+        return WallParse.day(trimmed) ?? wallDate.date(from: trimmed)
     }
 
     static func wallClock(date: String?, time: String?) -> Date? {
         guard let date else { return nil }
-        if let time, let parsed = wallDateTime.date(from: "\(date) \(time)") { return parsed }
+        if let time {
+            // As for wallDay: the fast reading, or DateFormatter where it doesn't apply.
+            if let day = WallParse.day(date), let minutes = WallParse.minutes(time) {
+                return day.addingTimeInterval(TimeInterval(minutes * 60))
+            }
+            if let parsed = wallDateTime.date(from: "\(date) \(time)") { return parsed }
+        }
         return wallDay(date)
     }
 
