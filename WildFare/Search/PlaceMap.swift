@@ -83,6 +83,10 @@ struct PlaceMap: View {
     /// The camera as it is on screen this moment, which is not where it is going while it glides.
     final class Shown {
         var camera = Camera()
+        /// How big each price label is, by its text and whether Bold Text is on. The fonts are a
+        /// fixed size, so a size stays true, and a pan or pinch would otherwise measure every
+        /// label again on every frame.
+        var labelSizes: [String: CGSize] = [:]
     }
 
     private var current: HomeFare? { fares.first { $0.id == chosen } ?? fares.first }
@@ -388,6 +392,8 @@ private struct PlaceScene: View, Animatable {
     let chosenAt: Date
     let animated: Bool
 
+    @Environment(\.legibilityWeight) private var legibilityWeight
+
     private static let beat = 4.2
 
     nonisolated var animatableData: AnimatablePair<CGFloat, CGSize.AnimatableData> {
@@ -499,10 +505,18 @@ private struct PlaceScene: View, Animatable {
             let price = Text(spot.fare.roundedPrice)
                 .font(.system(size: 14, weight: .light)).monospacedDigit()
                 .foregroundStyle(spot.fare.isGoWild ? Theme.ember : Theme.muted)
-            let label = context.resolve(named
+            let text = named
                 ? Text("\(Text(Airports.city(spot.fare.code)).font(.serif(fixedSize: 13)).foregroundStyle(Theme.ink)) \(price)")
-                : price)
-            let room = label.measure(in: CGSize(width: 260, height: 30))
+                : price
+            let sizeKey = "\(legibilityWeight == .bold) \(named) \(spot.fare.code) \(spot.fare.roundedPrice)"
+            let room: CGSize
+            if let known = shown.labelSizes[sizeKey] {
+                room = known
+            } else {
+                room = context.resolve(text).measure(in: CGSize(width: 260, height: 30))
+                if shown.labelSizes.count >= 400 { shown.labelSizes.removeAll() }
+                shown.labelSizes[sizeKey] = room
+            }
             // Over its place, or a little to the side of it where the screen ends.
             let left = min(max(spot.point.x - room.width / 2, screen.minX + 4), screen.maxX - room.width - 4)
             let frame = CGRect(x: left, y: spot.point.y - room.height - 5, width: room.width, height: room.height)
@@ -510,7 +524,8 @@ private struct PlaceScene: View, Animatable {
                   !path.contains(where: frame.insetBy(dx: -4, dy: -3).contains),
                   !spots.contains(where: { $0.fare.id != spot.fare.id && frame.insetBy(dx: -1, dy: -1).contains($0.point) }) else { continue }
             taken.append(frame)
-            context.draw(label, in: frame)
+            // Resolved only for the labels that are drawn.
+            context.draw(context.resolve(text), in: frame)
             priced.insert(spot.fare.id)
         }
         return priced
